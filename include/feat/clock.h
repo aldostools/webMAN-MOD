@@ -174,17 +174,22 @@ static void fix_clock(char *newDate)
 	}
 	else if((newDate[0] == '2') && (newDate[1] == '0') && (newDate[4] == '-') && (newDate[7] == '-')) // 2024-12-24 hh:mm:ss
 	{
+		const u64 msDAY = 86400000000ULL;
+		const u64 msHOUR = 3600000000ULL;
+		const u64 msMINUTE = 60000000ULL;
+		const u64 msSECOND =  1000000ULL;
+
 		newDate[4] = newDate[7] = newDate[10] = '\0';
 		rDate.year = val(newDate); ndays = 120 + (int)((rDate.year - 2001) / 4); // leap days
 		rDate.month = val(newDate + 5); for(u8 i = 0; i < rDate.month - 1; i++) ndays +=  mdays[i]; // year days
 		rDate.day = val(newDate + 8); 
-		patchedDate = ((rDate.year * 365) + rDate.day + ndays) * 86400000000ULL;
+		patchedDate = ((rDate.year * 365) + rDate.day + ndays) * msDAY;
 		if((newDate[13] == ':') && (newDate[16] == ':'))
 		{
 			newDate[13] = newDate[16] = newDate[20] = '\0';
-			rDate.hour   = val(newDate + 11); patchedDate += rDate.hour * 3600000000ULL; patchedDate -= (20) * 3600000000ULL;
-			rDate.minute = val(newDate + 14); patchedDate += rDate.minute * 60000000ULL;
-			rDate.second = val(newDate + 17); patchedDate += rDate.second *  1000000ULL;
+			rDate.hour   = val(newDate + 11); patchedDate += rDate.hour   * msHOUR; patchedDate -= (20) * msHOUR;
+			rDate.minute = val(newDate + 14); patchedDate += rDate.minute * msMINUTE;
+			rDate.second = val(newDate + 17); patchedDate += rDate.second * msSECOND;
 		}
 	}
 	else
@@ -234,7 +239,8 @@ static void fix_clock(char *newDate)
 
 static void update_clock_from_server_time(char *data)
 {
-	char url[36] = "http://ps3.aldostools.org/date.php";
+	char url[80];
+	language("DATE_URL", url, "http://ps3.aldostools.org/date.php"); // get custom URL for /fixclock.ps3
 	if(get_server_data(url, data, 250))
 	{
 		fix_clock(data);

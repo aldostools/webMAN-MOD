@@ -6,22 +6,37 @@
 			</T>
 			<T key="menu00">
 				<P key="icon_rsc"><>tex_album_icon</></P>
-				<P key="title"><>Emulators</></P>
+				<P key="title"><>★ Managers</></P>
 				<P key="child"><>segment</></P>
 			</T>
 			<T key="menu01">
 				<P key="icon_rsc"><>tex_album_icon</></P>
-				<P key="title"><>XMB MODs</></P>
+				<P key="title"><>★ Emulators</></P>
 				<P key="child"><>segment</></P>
 			</T>
 			<T key="menu02">
 				<P key="icon_rsc"><>tex_album_icon</></P>
-				<P key="title"><>Custom Firmware MODs</></P>
+				<P key="title"><>★ Media Players</></P>
 				<P key="child"><>segment</></P>
 			</T>
 			<T key="menu03">
 				<P key="icon_rsc"><>tex_album_icon</></P>
-				<P key="title"><>Web Apps Links</></P>
+				<P key="title"><>★ Tools</></P>
+				<P key="child"><>segment</></P>
+			</T>
+			<T key="menu04">
+				<P key="icon_rsc"><>tex_album_icon</></P>
+				<P key="title"><>★ XMB MODs</></P>
+				<P key="child"><>segment</></P>
+			</T>
+			<T key="menu05">
+				<P key="icon_rsc"><>tex_album_icon</></P>
+				<P key="title"><>★ Custom Firmware MODs</></P>
+				<P key="child"><>segment</></P>
+			</T>
+			<T key="menu06">
+				<P key="icon_rsc"><>tex_album_icon</></P>
+				<P key="title"><>★ Web Apps Links</></P>
 				<P key="child"><>segment</></P>
 			</T>
 			<T key="app001" include="inc">
@@ -56,116 +71,33 @@
 				<P key="title"><>PSX & PS2 Covers Pack 3D</></P>
 				<P key="info"><>496 MB</></P>
 			</T>
-			<T key="app009" include="inc">
-				<P key="title"><>multiMAN MOD</></P>
-				<P key="info"><>35 MB</></P>
-			</T>
-			<T key="app010" include="inc">
-				<P key="title"><>IRISMAN</></P>
-				<P key="info"><>24 MB</></P>
-			</T>
-			<T key="app012" include="inc">
-				<P key="title"><>Movian M7</></P>
-				<P key="info"><>10.7 MB</></P>
-			</T>
-			<T key="app013" include="inc">
-				<P key="title"><>Apollo Save Tool MOD</></P>
-				<P key="info"><>6.2 MB</></P>
-			</T>
-			<T key="app014" include="inc">
-				<P key="title"><>Artemis GUI [Cheats]</></P>
-				<P key="info"><>6.4 MB</></P>
-			</T>
-			<T key="app015" include="inc">
-				<P key="title"><>PKGi</></P>
-				<P key="info"><>1.6 MB</></P>
-			</T>
-			<T key="app016" include="inc">
-				<P key="title"><>PS3 ezRemote Client</></P>
-				<P key="info"><>25.0 MB</></P>
-			</T>
-
-			<T key="app017" include="inc">
-				<P key="title"><>Ultimate Toolbox v2.03 FULL 4.84-4.88</></P>
-				<P key="info"><>482 MB</></P>
-			</T>
-			<T key="app018" include="inc">
-				<P key="title"><>Ultimate Toolbox v2.03 FULL 4.89-4.92</></P>
-				<P key="info"><>484 MB</></P>
-			</T>
-
-			<T key="app011" include="inc">
-				<P key="title"><>Simple File Manager MOD</></P>
-				<P key="info"><>1.1 MB</></P>
-			</T>
-			<T key="app030" include="inc">
-				<P key="title"><>File Manager by mohasi</></P>
-				<P key="info"><>809 KB</></P>
-			</T>
-			<T key="app031" include="inc">
-				<P key="title"><>Yo! Player by mohasi</></P>
-				<P key="info"><>402 KB</></P>
-			</T>
-			<T key="app032" include="inc">
-				<P key="title"><>RenPy Player by mohasi</></P>
-				<P key="info"><>307 KB</></P>
-			</T>
-			<T key="app033" include="inc">
-				<P key="title"><>Cell Stream by mohasi</></P>
-				<P key="info"><>240 KB</></P>
-			</T>
-			<T key="app034" include="inc">
-				<P key="title"><>Thermal Bench by mohasi</></P>
-				<P key="info"><>168	 KB</></P>
-			</T>
-			<T key="app035" include="inc">
-				<P key="title"><>Swarm [Torrent client] by mohasi</></P>
-				<P key="info"><>392 KB</></P>
-			</T>
-			<T key="app040" include="inc">
-				<P key="title"><>CELL Social Media</></P>
-				<P key="info"><>7 MB</></P>
-			</T>
-			<T key="app041" include="inc">
-				<P key="title"><>JellyFin-PS3</></P>
-				<P key="info"><>3 MB</></P>
-			</T>
-			<T key="app042" include="inc">
-				<P key="title"><>TEE Vanced PS3</></P>
-				<P key="info"><>801 KB</></P>
-			</T>
-			<T key="app043" include="inc">
-				<P key="title"><>TEE Remote Play</></P>
-				<P key="info"><>433 KB</></P>
-			</T>
-			<T key="app044" include="inc">
-				<P key="title"><>PS3 Health</></P>
-				<P key="info"><>502 KB</></P>
-			</T>
-			<T key="app045" include="inc">
-				<P key="title"><>DeepPlay</></P>
-				<P key="info"><>22 MB</></P>
-			</T>
-			<T key="app046" include="inc">
-				<P key="title"><>ezDSN</></P>
-				<P key="info"><>426 KB</></P>
-			</T>
-			<T key="app047" include="inc">
-				<P key="title"><>qDSNm</></P>
-				<P key="info"><>398 KB</></P>
-			</T>
-			<T key="app048" include="inc">
-				<P key="title"><>HDD Atlas</></P>
-				<P key="info"><>12.8 MB</></P>
-			</T>
-			<T key="app049" include="inc">
-				<P key="title"><>CRTube</></P>
-				<P key="info"><>1.5 MB</></P>
-			</T>
 			<T key="appLIC" include="inc">
 				<P key="title"><>License Pack BIN</></P>
 				<P key="info"><>2.38 MB</></P>
 			</T>
+
+			<T key="app021" include="inc">
+				<P key="title"><>NovaBrowser</></P>
+				<P key="info"><>2.2 MB</></P>
+			</T>
+			<T key="app022" include="inc">
+				<P key="title"><>BrewStore</></P>
+				<P key="info"><>2.2 MB</></P>
+			</T>
+			<T key="app023" include="inc">
+				<P key="title"><>PS3 World Store</></P>
+				<P key="info"><>4.7 MB</></P>
+			</T>
+
+			<T key="app031" include="inc">
+				<P key="title"><>CELL Social Media</></P>
+				<P key="info"><>7 MB</></P>
+			</T>
+			<T key="app032" include="inc">
+				<P key="title"><>Orbit PS3</></P>
+				<P key="info"><>2.1 MB</></P>
+			</T>
+
 			<T key="appPSH" include="inc">
 				<P key="title"><>PlayStation Home Online</></P>
 				<P key="info"><>42.9 MB | Use DNS: 104.37.190.154 | Domain: pshomeologylab.net</></P>
@@ -178,36 +110,24 @@
 				<P key="title"><>Life with PlayStation Revival 1.30 (Update)</></P>
 				<P key="info"><>218 MB | By Revived with PlayStation. No DNS Change required. For version 1.26 from Revival</></P>
 			</T>
-			<T key="app019" include="inc">
+
+			<T key="app101" include="inc">
 				<P key="title"><>webMAN MOD Loader from XMB</></P>
 				<P key="info"><>64 KB</></P>
 			</T>
-			<T key="app020" include="inc">
+			<T key="app102" include="inc">
 				<P key="title"><>webMAN MOD Installer</></P>
 				<P key="info"><>13.6 MB</></P>
 			</T>
-			<T key="app021" include="inc">
-				<P key="title"><>SpookyFlow</></P>
-				<P key="info"><>1.4 MB</></P>
-			</T>
-			<T key="app022" include="inc">
-				<P key="title"><>RetroPlay 1</></P>
-				<P key="info"><>3.6 MB</></P>
-			</T>
-			<T key="app023" include="inc">
-				<P key="title"><>PS Dashboard</></P>
-				<P key="info"><>2.4 MB</></P>
-			</T>
-			<T key="app024" include="inc">
-				<P key="title"><>PS3 World Store</></P>
-				<P key="info"><>4.7 MB</></P>
-			</T>
 		</A>
 		<I>
-			<Q class="type:x-xmb/folder-pixmap" key="menu00" attr="menu00" src="#seg_emulators"/><!-- Emulators -->
-			<Q class="type:x-xmb/folder-pixmap" key="menu01" attr="menu01" src="#seg_mod_xmb"/><!-- XMB MODs -->
-			<Q class="type:x-xmb/folder-pixmap" key="menu02" attr="menu02" src="#seg_mod_cfw"/><!-- CFW MODs -->
-			<Q class="type:x-xmb/folder-pixmap" key="menu03" attr="menu03" src="#seg_webapps"/><!-- WebApps Links -->
+			<Q class="type:x-xmb/folder-pixmap" key="menu00" attr="menu00" src="#seg_managers"/><!-- Managers -->
+			<Q class="type:x-xmb/folder-pixmap" key="menu01" attr="menu01" src="#seg_emulators"/><!-- Emulators -->
+			<Q class="type:x-xmb/folder-pixmap" key="menu02" attr="menu02" src="#seg_players"/><!-- Media Players -->
+			<Q class="type:x-xmb/folder-pixmap" key="menu03" attr="menu03" src="#seg_tools"/><!-- Tools -->
+			<Q class="type:x-xmb/folder-pixmap" key="menu04" attr="menu04" src="#seg_mod_xmb"/><!-- XMB MODs -->
+			<Q class="type:x-xmb/folder-pixmap" key="menu05" attr="menu05" src="#seg_mod_cfw"/><!-- CFW MODs -->
+			<Q class="type:x-xmb/folder-pixmap" key="menu06" attr="menu06" src="#seg_webapps"/><!-- WebApps Links -->
 
 			<Q class="type:x-xmb/folder-pixmap" key="app001" attr="app001" src="#app001_link"/><!-- prepISO -->
 			<Q class="type:x-xmb/folder-pixmap" key="app002" attr="app002" src="#app002_link"/><!-- PS2 CONFIG Database -->
@@ -217,50 +137,21 @@
 			<Q class="type:x-xmb/folder-pixmap" key="app006" attr="app006" src="#app006_link"/><!-- PS3 Covers Pack -->
 			<Q class="type:x-xmb/folder-pixmap" key="app007" attr="app007" src="#app007_link"/><!-- PSX & PS2 Covers Pack -->
 			<Q class="type:x-xmb/folder-pixmap" key="app03D" attr="app03D" src="#app03D_link"/><!-- PSX & PS2 Covers Pack 3D -->
-
-			<Q class="type:x-xmb/folder-pixmap" key="app009" attr="app009" src="#app009_link"/><!-- multiMAN -->
-			<Q class="type:x-xmb/folder-pixmap" key="app010" attr="app010" src="#app010_link"/><!-- IRISMAN -->
-			<Q class="type:x-xmb/folder-pixmap" key="app021" attr="app021" src="#app021_link"/><!-- SpookyFlow -->
-			<Q class="type:x-xmb/folder-pixmap" key="app022" attr="app022" src="#app022_link"/><!-- RetroPlay 1 -->
-			<Q class="type:x-xmb/folder-pixmap" key="app023" attr="app023" src="#app023_link"/><!-- PS Dashboard -->
-			<Q class="type:x-xmb/folder-pixmap" key="app024" attr="app024" src="#app024_link"/><!-- PS3 World Store -->
-
-			<Q class="type:x-xmb/folder-pixmap" key="app012" attr="app012" src="#app012_link"/><!-- Movian -->
-			<Q class="type:x-xmb/folder-pixmap" key="app013" attr="app013" src="#app013_link"/><!-- Apollo Save Tool -->
-			<Q class="type:x-xmb/folder-pixmap" key="app014" attr="app014" src="#app014_link"/><!-- Artemis GUI [Cheats] -->
-			<Q class="type:x-xmb/folder-pixmap" key="app015" attr="app015" src="#app015_link"/><!-- PKGi -->
-			<Q class="type:x-xmb/folder-pixmap" key="app016" attr="app016" src="#app016_link"/><!-- PS3 ezRemote Client -->
-
-			<Q class="type:x-xmb/folder-pixmap" key="app011" attr="app011" src="#app011_link"/><!-- Simple File Manager MOD -->
-
-			<Q class="type:x-xmb/folder-pixmap" key="app030" attr="app030" src="#app030_link"/><!-- File Manager by mohasi -->
-			<Q class="type:x-xmb/folder-pixmap" key="app031" attr="app031" src="#app031_link"/><!-- Yo! Player by mohasi -->
-			<Q class="type:x-xmb/folder-pixmap" key="app032" attr="app032" src="#app032_link"/><!-- RenPy Player by mohasi -->
-			<Q class="type:x-xmb/folder-pixmap" key="app033" attr="app033" src="#app033_link"/><!-- Cell Stream by mohasi -->
-			<Q class="type:x-xmb/folder-pixmap" key="app034" attr="app034" src="#app034_link"/><!-- Thermal Bench by mohasi -->
-			<Q class="type:x-xmb/folder-pixmap" key="app035" attr="app035" src="#app035_link"/><!-- Swarm by mohasi -->
-
-			<Q class="type:x-xmb/folder-pixmap" key="app040" attr="app040" src="#app040_link"/><!-- CELL Social Media -->
-			<Q class="type:x-xmb/folder-pixmap" key="app041" attr="app041" src="#app041_link"/><!-- JellyFin-PS3 -->
-			<Q class="type:x-xmb/folder-pixmap" key="app049" attr="app049" src="#app049_link"/><!-- CRTube -->
-			<Q class="type:x-xmb/folder-pixmap" key="app042" attr="app042" src="#app042_link"/><!-- TEE-Vanced-PS -->
-			<Q class="type:x-xmb/folder-pixmap" key="app043" attr="app043" src="#app043_link"/><!-- TEE-Remote-Play -->
-			<Q class="type:x-xmb/folder-pixmap" key="app044" attr="app044" src="#app044_link"/><!-- PS3-Health -->
-			<Q class="type:x-xmb/folder-pixmap" key="app048" attr="app048" src="#app048_link"/><!-- HDD Atlas -->
-			<Q class="type:x-xmb/folder-pixmap" key="app045" attr="app045" src="#app045_link"/><!-- DeepPlay -->
-			<Q class="type:x-xmb/folder-pixmap" key="app046" attr="app046" src="#app046_link"/><!-- ezDSN -->
-			<Q class="type:x-xmb/folder-pixmap" key="app047" attr="app047" src="#app047_link"/><!-- qDNSm -->
-
-			<!-- <Q class="type:x-xmb/folder-pixmap" key="app017" attr="app017" src="#app017_link"/>Ultimate Toolbox v2.03 FULL 4.84-4.88-->
-			<!-- <Q class="type:x-xmb/folder-pixmap" key="app018" attr="app018" src="#app018_link"/>Ultimate Toolbox v2.03 FULL 4.89-4.92-->
-
 			<Q class="type:x-xmb/folder-pixmap" key="appLIC" attr="appLIC" src="#appLIC_link"/><!-- License Pack BIN -->
+
+			<Q class="type:x-xmb/folder-pixmap" key="app021" attr="app021" src="#app021_link"/><!-- NovaBrowser -->
+			<Q class="type:x-xmb/folder-pixmap" key="app022" attr="app022" src="#app022_link"/><!-- BrewStore -->
+			<Q class="type:x-xmb/folder-pixmap" key="app023" attr="app023" src="#app023_link"/><!-- PS3 World Store -->
+
+			<Q class="type:x-xmb/folder-pixmap" key="app031" attr="app031" src="#app031_link"/><!-- CELL Social Media -->
+			<Q class="type:x-xmb/folder-pixmap" key="app032" attr="app032" src="#app032_link"/><!-- Orbit-PS3 -->
+
 			<Q class="type:x-xmb/folder-pixmap" key="appPSH" attr="appPSH" src="#appPSH_link"/><!-- PS Home Online -->
 			<Q class="type:x-xmb/folder-pixmap" key="appPSL" attr="appPSL" src="#appPSL_link"/><!-- Life with PlayStation -->
 			<Q class="type:x-xmb/folder-pixmap" key="appPSU" attr="appPSU" src="#appPSU_link"/><!-- Life with PlayStation (update) -->
 
-			<Q class="type:x-xmb/folder-pixmap" key="app019" attr="app019" src="#app019_link"/><!-- Load webMAN MOD -->
-			<Q class="type:x-xmb/folder-pixmap" key="app020" attr="app020" src="#app020_link"/><!-- webMAN MOD Installer -->
+			<Q class="type:x-xmb/folder-pixmap" key="app101" attr="app101" src="#app101_link"/><!-- Load webMAN MOD -->
+			<Q class="type:x-xmb/folder-pixmap" key="app102" attr="app102" src="#app102_link"/><!-- webMAN MOD Installer -->
 		</I>
 	</V>
 
@@ -384,205 +275,45 @@
 		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
 	</V>
 
-	<!-- multiMAN -->
-	<V id="app009_link">
+	<!-- NovaBrowser -->
+	<V id="app021_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/multiMAN.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/multiMAN.pkg</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/NovaBrowser.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/NovaBrowser.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>MM4PS3-BLES80608_00-MULTIMANAGER0470</></P>
+				<P key="content_id"><>UP0001-CRBR00001_00-0000000000000000</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>
 		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
 	</V>
 
-	<!-- IRISMAN -->
-	<V id="app010_link">
+	<!-- BrewStore -->
+	<V id="app022_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/IRISMAN/releases/download/4.91/IRISMAN_4.91.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/IRISMAN/releases/download/4.91/IRISMAN_4.91.pkg</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/BrewStore.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/BrewStore.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>UP0001-IRISMAN00_00-VER4910000000000</></P>
+				<P key="content_id"><>UP0001-STOR00001_00-BREWSTORE0000001</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>
 		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
 	</V>
 
-	<!-- Simple File Manager -->
-	<V id="app011_link">
+	<!-- PS3 World App -->
+	<V id="app023_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/Simple_File_Manager_MOD.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/Simple_File_Manager_MOD.pkg</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PS3WorldApp.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PS3WorldApp.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>UP0001-PS3SFM001_00-0000000000000000</></P>
-				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
-			</T>
-		</A>
-		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
-	</V>
-
-	<!-- Movian -->
-	<V id="app012_link">
-		<A>
-			<T key="pkg_link">
-				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/movianM7-deank-playstation3.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/movianM7-deank-playstation3.pkg</></P>
-				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>UP0001-HTSS00003_00-0000000000000000</></P>
-				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
-			</T>
-		</A>
-		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
-	</V>
-
-	<!-- Apollo Save Tool -->
-	<V id="app013_link">
-		<A>
-			<T key="pkg_link">
-				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/apollo-ps3.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/apollo-ps3.pkg</></P>
-				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>UP0001-NP0APOLLO_00-0000000000000000</></P>
-				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
-			</T>
-		</A>
-		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
-	</V>
-
-	<!-- Artemis GUI [Cheats] -->
-	<V id="app014_link">
-		<A>
-			<T key="pkg_link">
-				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ArtemisPS3-GUI.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ArtemisPS3-GUI.pkg</></P>
-				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>UP0001-ARTPS3001_00-0000000000000000</></P>
-				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
-			</T>
-		</A>
-		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
-	</V>
-
-	<!-- PKGi -->
-	<V id="app015_link">
-		<A>
-			<T key="pkg_link">
-				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/pkgi-ps3.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/pkgi-ps3.pkg</></P>
-				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>UP0001-NP00PKGI3_00-0000000000000000</></P>
-				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
-			</T>
-		</A>
-		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
-	</V>
-
-	<!-- PS3 ezRemote Client -->
-	<V id="app016_link">
-		<A>
-			<T key="pkg_link">
-				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ps3-ezremote-client.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ps3-ezremote-client.pkg</></P>
-				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>UP0001-RMTC00001_00-0000000000000000</></P>
-				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
-			</T>
-		</A>
-		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
-	</V>
-
-	<!-- File Manager by mohasi -->
-	<V id="app030_link">
-		<A>
-			<T key="pkg_link">
-				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-file-manager.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-file-manager.pkg</></P>
-				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>HB0001-FILEMGR01_00-FILEMANAGERHB001</></P>
-				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
-			</T>
-		</A>
-		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
-	</V>
-	<!-- Yo! Player by mohasi -->
-	<V id="app031_link">
-		<A>
-			<T key="pkg_link">
-				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-yo-player.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-yo-player.pkg</></P>
-				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>HB0001-YOPLAYER1_00-YOPLAYERHB000001</></P>
-				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
-			</T>
-		</A>
-		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
-	</V>
-	<!-- RenPy Player by mohasi -->
-	<V id="app032_link">
-		<A>
-			<T key="pkg_link">
-				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-renpy-player.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-renpy-player.pkg</></P>
-				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>HB0002-RENPLAY01_00-RENPYPLAYERHB001</></P>
-				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
-			</T>
-		</A>
-		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
-	</V>
-	<!-- Cell Stream by mohasi -->
-	<V id="app033_link">
-		<A>
-			<T key="pkg_link">
-				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-cell-stream.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-cell-stream.pkg</></P>
-				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>HB0001-CELSTRM01_00-CELLSTREAMHB0001</></P>
-				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
-			</T>
-		</A>
-		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
-	</V>
-	<!-- Thermal Bench by mohasi -->
-	<V id="app034_link">
-		<A>
-			<T key="pkg_link">
-				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-thermal-bench.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-thermal-bench.pkg</></P>
-				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>HB0001-THERMAL01_00-THERMALBENCH0001</></P>
-				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
-			</T>
-		</A>
-		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
-	</V>
-	<!-- Swarm by mohasi -->
-	<V id="app035_link">
-		<A>
-			<T key="pkg_link">
-				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-swarm.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-swarm.pkg</></P>
-				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>HB0001-SWARM0001_00-SWARMVPNCLIENT01</></P>
+				<P key="content_id"><>UP0001-PSWD00001_00-0000000000000000</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>
@@ -590,7 +321,7 @@
 	</V>
 
 	<!-- CELL Social Media -->
-	<V id="app040_link">
+	<V id="app031_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
@@ -604,165 +335,15 @@
 		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
 	</V>
 
-	<!-- JellyFin-PS3 -->
-	<V id="app041_link">
+	<!-- Orbit PS3 -->
+	<V id="app032_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/JellyFin-PS3.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/JellyFin-PS3.pkg</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/Orbit-PS3.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/Orbit-PS3.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>UP0001-JFPS30000_00-0000000000000000</></P>
-				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
-			</T>
-		</A>
-		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
-	</V>
-
-	<!-- TEE-Vanced-PS -->
-	<V id="app042_link">
-		<A>
-			<T key="pkg_link">
-				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/TEE-Vanced-PS3.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/TEE-Vanced-PS3.pkg</></P>
-				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>HB0001-TEEV00001_00-TEEVANCEDPS30001</></P>
-				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
-			</T>
-		</A>
-		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
-	</V>
-
-	<!-- TEE-Remote-Play -->
-	<V id="app043_link">
-		<A>
-			<T key="pkg_link">
-				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/TEE-Remote-Play.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/TEE-Remote-Play.pkg</></P>
-				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>HB0001-TEECRPMX1_00-TEECELLRPMAX0001</></P>
-				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
-			</T>
-		</A>
-		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
-	</V>
-
-	<!-- PS3-Health -->
-	<V id="app044_link">
-		<A>
-			<T key="pkg_link">
-				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PS3-Health.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PS3-Health.pkg</></P>
-				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>EP0001-HDSH00001_00-0000000000000000</></P>
-				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
-			</T>
-		</A>
-		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
-	</V>
-
-	<!-- DeepPlay  -->
-	<V id="app045_link">
-		<A>
-			<T key="pkg_link">
-				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/DeepPlay.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/DeepPlay.pkg</></P>
-				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>HB0001-DEEPPLAY1_00-DEEPPLAYHB000001</></P>
-				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
-			</T>
-		</A>
-		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
-	</V>
-
-	<!-- ezDSN -->
-	<V id="app046_link">
-		<A>
-			<T key="pkg_link">
-				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ezDSN.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ezDSN.pkg</></P>
-				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>UP0001-PS3EZD001_00-0000000000000000</></P>
-				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
-			</T>
-		</A>
-		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
-	</V>
-
-	<!-- HDD Atlas -->
-	<V id="app048_link">
-		<A>
-			<T key="pkg_link">
-				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/HDDAtlas.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/HDDAtlas.pkg</></P>
-				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>UP0001-HDAT00001_00-0000000000000000</></P>
-				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
-			</T>
-		</A>
-		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
-	</V>
-
-	<!-- PS3-Health -->
-	<V id="app044_link">
-		<A>
-			<T key="pkg_link">
-				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PS3-Health.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PS3-Health.pkg</></P>
-				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>EP0001-HDSH00001_00-0000000000000000</></P>
-				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
-			</T>
-		</A>
-		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
-	</V>
-
-	<!-- CRTube -->
-	<V id="app049_link">
-		<A>
-			<T key="pkg_link">
-				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/crtube.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/crtube.pkg</></P>
-				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>UP0001-CRTUBE001_00-0000000000000000</></P>
-				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
-			</T>
-		</A>
-		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
-	</V>
-
-	<!-- Ultimate Toolbox v2.03 FULL -->
-	<V id="app017_link">
-		<A>
-			<T key="pkg_link">
-				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/XMB_Randomizers/Ultimate_Toolbox_v2.03_FULL_version.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/XMB_Randomizers/Ultimate_Toolbox_v2.03_FULL_version.pkg</></P>
-				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>CUSTOM-ULTOOLBOX_00-DEVIL30300000000</></P>
-				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
-			</T>
-		</A>
-		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
-	</V>
-
-	<!-- Ultimate Toolbox v2.03 FULL 4.89-4.92 -->
-	<V id="app018_link">
-		<A>
-			<T key="pkg_link">
-				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/XMB_Randomizers/Ultimate_Toolbox_for_4.89-4.91_BETA.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/XMB_Randomizers/Ultimate_Toolbox_for_4.89-4.91_BETA.pkg</></P>
-				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>CUSTOM-ULTOOLBOX_00-DEVIL30300000000</></P>
+				<P key="content_id"><>UP0001-ORB000001_00-0000000000000000</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>
@@ -830,7 +411,7 @@
 	</V>
 
 	<!-- Load webMAN MOD -->
-	<V id="app019_link">
+	<V id="app101_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
@@ -845,7 +426,7 @@
 	</V>
 
 	<!-- webMAN MOD Installer -->
-	<V id="app020_link">
+	<V id="app102_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
@@ -859,60 +440,157 @@
 		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
 	</V>
 
-	<!-- SpookyFlow -->
-	<V id="app021_link">
+	<!-- Tools -->
+	<V id="seg_tools">
+		<I>
+			<Q class="type:x-xmb/folder-pixmap" key="items"	src="#seg_tools_items"/>
+		</I>
+	</V>
+
+	<V id="seg_tools_items">
+		<A>
+			<T key="inc">
+				<P key="icon"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+			<T key="tool001" include="inc">
+				<P key="title"><>ezDNS</></P>
+				<P key="info"><>426 KB</></P>
+			</T>
+			<T key="tool002" include="inc">
+				<P key="title"><>qDNSm</></P>
+				<P key="info"><>398 KB</></P>
+			</T>
+			<T key="tool003" include="inc">
+				<P key="title"><>HDD Atlas</></P>
+				<P key="info"><>12.8 MB</></P>
+			</T>
+			<T key="tool004" include="inc">
+				<P key="title"><>PS3 Health</></P>
+				<P key="info"><>502 KB</></P>
+			</T>
+			<T key="tool005" include="inc">
+				<P key="title"><>TEE Benchmark</></P>
+				<P key="info"><>2.5 MB</></P>
+			</T>
+			<T key="tool006" include="inc">
+				<P key="title"><>Thermal Bench by mohasi</></P>
+				<P key="info"><>168 KB</></P>
+			</T>
+			<T key="tool007" include="inc">
+				<P key="title"><>Controller Tester</></P>
+				<P key="info"><>1.2 MB</></P>
+			</T>
+		</A>
+		<I>
+			<Q class="type:x-xmb/folder-pixmap" key="tool001" attr="tool001" src="#tool001_link"/><!-- ezDNS -->
+			<Q class="type:x-xmb/folder-pixmap" key="tool002" attr="tool002" src="#tool002_link"/><!-- qDNSm -->
+			<Q class="type:x-xmb/folder-pixmap" key="tool003" attr="tool003" src="#tool003_link"/><!-- HDD Atlas -->
+			<Q class="type:x-xmb/folder-pixmap" key="tool004" attr="tool004" src="#tool004_link"/><!-- PS3-Health -->
+			<Q class="type:x-xmb/folder-pixmap" key="tool005" attr="tool005" src="#tool005_link"/><!-- TEE-Benchmark -->
+			<Q class="type:x-xmb/folder-pixmap" key="tool006" attr="tool006" src="#tool006_link"/><!-- Thermal Bench by mohasi -->
+			<Q class="type:x-xmb/folder-pixmap" key="tool007" attr="tool007" src="#tool007_link"/><!-- Controller Tester -->
+		</I>
+	</V>
+
+	<!-- ezDNS -->
+	<V id="tool001_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/spookyflow.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/spookyflow.pkg</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ezDNS.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ezDNS.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>UP0001-SPKF00001_00-0000000000000000</></P>
+				<P key="content_id"><>UP0001-PS3EZD001_00-0000000000000000</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>
 		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
 	</V>
 
-	<!-- RetroPlay 1 -->
-	<V id="app022_link">
+	<!-- qDNSm -->
+	<V id="tool002_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/RetroPlay1.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/RetroPlay1.pkg</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/qDNSm-Installer.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/qDNSm-Installer.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>UP0001-RGPS10001_00-RETROGAMESPS1000</></P>
+				<P key="content_id"><>UP0001-NPUB72381_00-0000000000000000</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>
 		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
 	</V>
 
-	<!-- PS Dashboard -->
-	<V id="app023_link">
+	<!-- HDD Atlas -->
+	<V id="tool003_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PS_Dashboard.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PS_Dashboard.pkg</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/HDDAtlas.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/HDDAtlas.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>UP0001-PSDB00001_00-0000000000000000</></P>
+				<P key="content_id"><>UP0001-HDAT00001_00-0000000000000000</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>
 		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
 	</V>
 
-	<!-- PS3 World App -->
-	<V id="app024_link">
+	<!-- PS3-Health -->
+	<V id="tool004_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PS3WorldApp.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PS3WorldApp.pkg</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PS3-Health.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PS3-Health.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>UP0001-PSWD00001_00-0000000000000000</></P>
+				<P key="content_id"><>EP0001-HDSH00001_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- TEE-Benchmark -->
+	<V id="tool005_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/TEE-PS3-Benchmark.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/TEE-PS3-Benchmark.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-TEEBENCH1_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- Thermal Bench by mohasi -->
+	<V id="tool006_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-thermal-bench.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-thermal-bench.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>HB0001-THERMAL01_00-THERMALBENCH0001</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- Controller Tester -->
+	<V id="tool007_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ControllerTester.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ControllerTester.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-PADT00001_00-PADTESTER0000001</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>
@@ -2003,6 +1681,14 @@ SQUARE + START toggle fan mode</></P>
 				<P key="title"><>Canyons</></P>
 				<P key="info"><>Custom Canyon Visualizations for XMB Media Player</></P>
 			</T>
+			<T key="xmb010" include="inc">
+				<P key="title"><>Ultimate Toolbox v2.03 FULL 4.84-4.88</></P>
+				<P key="info"><>482 MB</></P>
+			</T>
+			<T key="xmb011" include="inc">
+				<P key="title"><>Ultimate Toolbox v2.03 FULL 4.89-4.93</></P>
+				<P key="info"><>484 MB</></P>
+			</T>
 		</A>
 		<I>
 			<Q class="type:x-xmb/folder-pixmap" key="xmb001" attr="xmb001" src="#xmb001_link"/>
@@ -2014,6 +1700,8 @@ SQUARE + START toggle fan mode</></P>
 			<Q class="type:x-xmb/folder-pixmap" key="xmb007" attr="xmb007" src="#xmb007_link"/>
 			<Q class="type:x-xmb/folder-pixmap" key="xmb008" attr="xmb008" src="#xmb008_link"/>
 			<Q class="type:x-xmb/folder-pixmap" key="xmb009" attr="xmb009" src="#xmb009_link"/>
+			<!-- <Q class="type:x-xmb/folder-pixmap" key="xmb010" attr="xmb010" src="#xmb010_link"/>Ultimate Toolbox v2.03 FULL 4.84-4.88-->
+			<!-- <Q class="type:x-xmb/folder-pixmap" key="xmb011" attr="xmb011" src="#xmb011_link"/>Ultimate Toolbox v2.03 FULL 4.89-4.93-->
 		</I>
 	</V>
 
@@ -2137,6 +1825,36 @@ SQUARE + START toggle fan mode</></P>
 				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/XMB_Randomizers/install_media_player_canyons.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
 				<P key="content_id"><>CUSTOM-INSTALLER_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- Ultimate Toolbox v2.03 FULL -->
+	<V id="xmb010_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/XMB_Randomizers/Ultimate_Toolbox_v2.03_FULL_version.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/XMB_Randomizers/Ultimate_Toolbox_v2.03_FULL_version.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>CUSTOM-ULTOOLBOX_00-DEVIL30300000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- Ultimate Toolbox v2.03 FULL 4.89-4.93 -->
+	<V id="xmb011_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/XMB_Randomizers/Ultimate_Toolbox_for_4.89-4.91_BETA.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/XMB_Randomizers/Ultimate_Toolbox_for_4.89-4.91_BETA.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>CUSTOM-ULTOOLBOX_00-DEVIL30300000000</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>
@@ -2439,6 +2157,807 @@ SQUARE + START toggle fan mode</></P>
 				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/WebApps/LINK02013_RetroGames_v2.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
 				<P key="content_id"><>CUSTOM-LINK02013_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- Managers -->
+	<V id="seg_managers">
+		<I>
+			<Q class="type:x-xmb/folder-pixmap" key="items"	src="#seg_managers_items"/>
+		</I>
+	</V>
+
+	<V id="seg_managers_items">
+		<A>
+			<T key="inc">
+				<P key="icon"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+			<T key="mgr000" include="inc">
+				<P key="title"><>multiMAN MOD</></P>
+				<P key="info"><>35 MB</></P>
+			</T>
+			<T key="mgr001" include="inc">
+				<P key="title"><>IRISMAN</></P>
+				<P key="info"><>24 MB</></P>
+			</T>
+			<T key="mgr002" include="inc">
+				<P key="title"><>ManaGunZ</></P>
+				<P key="info"><>16.4 MB</></P>
+			</T>
+			<T key="mgr003" include="inc">
+				<P key="title"><>RetroPlay 1</></P>
+				<P key="info"><>3.6 MB</></P>
+			</T>
+			<T key="mgr004" include="inc">
+				<P key="title"><>SpookyFlow</></P>
+				<P key="info"><>1.4 MB</></P>
+			</T>
+			<T key="mgr005" include="inc">
+				<P key="title"><>PS Dashboard</></P>
+				<P key="info"><>2.4 MB</></P>
+			</T>
+			<T key="mgr006" include="inc">
+				<P key="title"><>DeepPlay</></P>
+				<P key="info"><>22 MB</></P>
+			</T>
+
+			<T key="mgr011" include="inc">
+				<P key="title"><>File Manager by CRUYFFORD7</></P>
+				<P key="info"><>809 KB</></P>
+			</T>
+			<T key="mgr012" include="inc">
+				<P key="title"><>File Manager by mohasi</></P>
+				<P key="info"><>809 KB</></P>
+			</T>
+			<T key="mgr013" include="inc">
+				<P key="title"><>File Manager by zar</></P>
+				<P key="info"><>12 MB</></P>
+			</T>
+			<T key="mgr014" include="inc">
+				<P key="title"><>Simple File Manager MOD</></P>
+				<P key="info"><>1.1 MB</></P>
+			</T>
+			<T key="mgr015" include="inc">
+				<P key="title"><>PS3 ezRemote Client</></P>
+				<P key="info"><>25.0 MB</></P>
+			</T>
+			<T key="mgr016" include="inc">
+				<P key="title"><>Cell Stream by mohasi</></P>
+				<P key="info"><>240 KB</></P>
+			</T>
+			<T key="mgr017" include="inc">
+				<P key="title"><>TEE Remote Play</></P>
+				<P key="info"><>433 KB</></P>
+			</T>
+			<T key="mgr018" include="inc">
+				<P key="title"><>PC Stream PS3</></P>
+				<P key="info"><>6.8 MB - Moonlight client for Sunshine PC servers</></P>
+			</T>
+
+			<T key="mgr021" include="inc">
+				<P key="title"><>Apollo Save Tool MOD</></P>
+				<P key="info"><>6.2 MB</></P>
+			</T>
+			<T key="mgr022" include="inc">
+				<P key="title"><>Artemis GUI [Cheats]</></P>
+				<P key="info"><>6.4 MB</></P>
+			</T>
+			<T key="mgr023" include="inc">
+				<P key="title"><>PKGi</></P>
+				<P key="info"><>1.6 MB</></P>
+			</T>
+			<T key="mgr024" include="inc">
+				<P key="title"><>FPKGi+ for PS3</></P>
+				<P key="info"><>11.8 MB</></P>
+			</T>
+			<T key="mgr025" include="inc">
+				<P key="title"><>Swarm [Torrent client] by mohasi</></P>
+				<P key="info"><>392 KB</></P>
+			</T>
+			<T key="mgr026" include="inc">
+				<P key="title"><>SaberFetch</></P>
+				<P key="info"><>1.9 MB</></P>
+			</T>
+
+			<T key="mgr031" include="inc">
+				<P key="title"><>HomeTidy</></P>
+				<P key="info"><>1.5 MB - Sort webMAN Games & Download Covers</></P>
+			</T>
+			<T key="mgr032" include="inc">
+				<P key="title"><>Saber Plugins</></P>
+				<P key="info"><>1.2 MB</></P>
+			</T>
+			<T key="mgr033" include="inc">
+				<P key="title"><>Boot Gallery</></P>
+				<P key="info"><>16 MB</></P>
+			</T>
+		</A>
+		<I>
+			<Q class="type:x-xmb/folder-pixmap" key="mgr000" attr="mgr000" src="#mgr000_link"/><!-- multiMAN -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr001" attr="mgr001" src="#mgr001_link"/><!-- IRISMAN -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr002" attr="mgr002" src="#mgr002_link"/><!-- ManaGunZ -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr003" attr="mgr003" src="#mgr003_link"/><!-- RetroPlay 1 -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr004" attr="mgr004" src="#mgr004_link"/><!-- SpookyFlow -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr005" attr="mgr005" src="#mgr005_link"/><!-- PS Dashboard -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr006" attr="mgr006" src="#mgr006_link"/><!-- DeepPlay -->
+
+			<Q class="type:x-xmb/folder-pixmap" key="mgr011" attr="mgr011" src="#mgr011_link"/><!-- File Manager by CRUYFFORD7 -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr012" attr="mgr012" src="#mgr012_link"/><!-- File Manager by mohasi -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr013" attr="mgr013" src="#mgr013_link"/><!-- File Manager by zar -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr014" attr="mgr014" src="#mgr014_link"/><!-- Simple File Manager MOD -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr015" attr="mgr015" src="#mgr015_link"/><!-- PS3 ezRemote Client -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr016" attr="mgr016" src="#mgr016_link"/><!-- TEE-Remote-Play -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr017" attr="mgr017" src="#mgr017_link"/><!-- Cell Stream by mohasi -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr018" attr="mgr018" src="#mgr018_link"/><!-- PCStream-PS3 -->
+
+			<Q class="type:x-xmb/folder-pixmap" key="mgr021" attr="mgr021" src="#mgr021_link"/><!-- Apollo Save Tool -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr022" attr="mgr022" src="#mgr022_link"/><!-- Artemis GUI [Cheats] -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr023" attr="mgr023" src="#mgr023_link"/><!-- PKGi -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr024" attr="mgr024" src="#mgr024_link"/><!-- FPKGi+ for PS3 -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr025" attr="mgr025" src="#mgr025_link"/><!-- Swarm by mohasi -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr026" attr="mgr026" src="#mgr026_link"/><!-- SaberFetch -->
+
+			<Q class="type:x-xmb/folder-pixmap" key="mgr031" attr="mgr031" src="#mgr031_link"/><!-- HomeTidy -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr032" attr="mgr032" src="#mgr032_link"/><!-- SaberPlugins -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr033" attr="mgr033" src="#mgr033_link"/><!-- Boot Gallery -->
+		</I>
+	</V>
+
+	<!-- multiMAN -->
+	<V id="mgr000_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/multiMAN.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/multiMAN.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>MM4PS3-BLES80608_00-MULTIMANAGER0470</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- IRISMAN -->
+	<V id="mgr001_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/IRISMAN/releases/download/4.91/IRISMAN_4.91.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/IRISMAN/releases/download/4.91/IRISMAN_4.91.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-IRISMAN00_00-VER4910000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- ManaGunZ -->
+	<V id="mgr002_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ManaGunZ.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ManaGunZ.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>EP0001-MANAGUNZ0_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- RetroPlay 1 -->
+	<V id="mgr003_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/RetroPlay1.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/RetroPlay1.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-RGPS10001_00-RETROGAMESPS1000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- SpookyFlow -->
+	<V id="mgr004_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/spookyflow.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/spookyflow.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-SPKF00001_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- PS Dashboard -->
+	<V id="mgr005_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PS_Dashboard.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PS_Dashboard.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-PSDB00001_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- DeepPlay  -->
+	<V id="mgr006_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/DeepPlay.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/DeepPlay.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>HB0001-DEEPPLAY1_00-DEEPPLAYHB000001</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- File Manager by CRUYFFORD7 -->
+	<V id="mgr011_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/FileManager.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/FileManager.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-CRPK00001_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- File Manager by mohasi -->
+	<V id="mgr012_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-file-manager.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-file-manager.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>HB0001-FILEMGR01_00-FILEMANAGERHB001</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- File Manager by zar -->
+	<V id="mgr013_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/File_Manager_by_zar.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/File_Manager_by_zar.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>EP0001-FILEMANAG_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- Simple File Manager -->
+	<V id="mgr014_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/Simple_File_Manager_MOD.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/Simple_File_Manager_MOD.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-PS3SFM001_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- PS3 ezRemote Client -->
+	<V id="mgr015_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ps3-ezremote-client.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ps3-ezremote-client.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-RMTC00001_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- TEE-Remote-Play -->
+	<V id="mgr016_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/TEE-Remote-Play.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/TEE-Remote-Play.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>HB0001-TEECRPMX1_00-TEECELLRPMAX0001</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- Cell Stream by mohasi -->
+	<V id="mgr017_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-cell-stream.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-cell-stream.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>HB0001-CELSTRM01_00-CELLSTREAMHB0001</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- PCStream-PS3 -->
+	<V id="mgr018_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PCStream-PS3.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PCStream-PS3.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-STRM00003_00-STREAMPS3CLNT01</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- Apollo Save Tool -->
+	<V id="mgr021_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/apollo-ps3.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/apollo-ps3.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-NP0APOLLO_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- Artemis GUI [Cheats] -->
+	<V id="mgr022_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ArtemisPS3-GUI.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ArtemisPS3-GUI.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-ARTPS3001_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- PKGi -->
+	<V id="mgr023_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/pkgi-ps3.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/pkgi-ps3.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-NP00PKGI3_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- FPKGi+ for PS3 -->
+	<V id="mgr024_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/FPKGIPLUS.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/FPKGIPLUS.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-FPKP30000_00-FPKGIPLUSPS30000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- Swarm by mohasi -->
+	<V id="mgr025_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-swarm.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-swarm.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>HB0001-SWARM0001_00-SWARMVPNCLIENT01</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- SaberFetch -->
+	<V id="mgr026_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/SaberFetch.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/SaberFetch.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-DWNL00001_00-SABERFETCH00001</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- HomeTidy -->
+	<V id="mgr031_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/HomeTidy.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/HomeTidy.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-HTDY00001_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- SaberPlugins -->
+	<V id="mgr032_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/SaberPlugins.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/SaberPlugins.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-SPLG00001_00-SABERPLUGINS0001</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- Boot Gallery -->
+	<V id="mgr032_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/BootGallery.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/BootGallery.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-BGAL00001_00-BOOTGALLERY00001</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- Media Players -->
+	<V id="seg_players">
+		<I>
+			<Q class="type:x-xmb/folder-pixmap" key="items"	src="#seg_players_items"/>
+		</I>
+	</V>
+
+	<V id="seg_players_items">
+		<A>
+			<T key="inc">
+				<P key="icon"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+			<T key="player000" include="inc">
+				<P key="title"><>TEE Witch PS3</></P>
+				<P key="info"><>307 KB</></P>
+			</T>
+			<T key="player001" include="inc">
+				<P key="title"><>TEE-Vanced YT Player</></P>
+				<P key="info"><>1.5 MB - 2160P support</></P>
+			</T>
+			<T key="player002" include="inc">
+				<P key
+				="title"><>Yo! Player by mohasi</></P>
+				<P key="info"><>402 KB</></P>
+			</T>
+			<T key="player003" include="inc">
+				<P key="title"><>CRTube</></P>
+				<P key="info"><>1.5 MB</></P>
+			</T>
+			<T key="player004" include="inc">
+				<P key="title"><>Movian M7</></P>
+				<P key="info"><>10.7 MB</></P>
+			</T>
+			<T key="player005" include="inc">
+				<P key="title"><>Movian Next</></P>
+				<P key="info"><>7.6 MB</></P>
+			</T>
+			<T key="player006" include="inc">
+				<P key="title"><>PS3MIO</></P>
+				<P key="info"><>7.4 MB</></P>
+			</T>
+			<T key="player007" include="inc">
+				<P key="title"><>JellyFin-PS3</></P>
+				<P key="info"><>3 MB</></P>
+			</T>
+			<T key="player008" include="inc">
+				<P key="title"><>Spotify-PS3</></P>
+				<P key="info"><>4 MB</></P>
+			</T>
+			<T key="player009" include="inc">
+				<P key="title"><>RenPy Player by mohasi</></P>
+				<P key="info"><>307 KB</></P>
+			</T>
+			<T key="player010" include="inc">
+				<P key="title"><>Neon Lounge</></P>
+				<P key="info"><>32.1 MB</></P>
+			</T>
+			<T key="player011" include="inc">
+				<P key="title"><>PS3 Airplay Receiver</></P>
+				<P key="info"><>3.8 MB</></P>
+			</T>
+			<T key="player012" include="inc">
+				<P key="title"><>Air PS3 Visualizer</></P>
+				<P key="info"><>3.2 MB</></P>
+			</T>
+			<T key="player013" include="inc">
+				<P key="title"><>Resonant for Plex</></P>
+				<P key="info"><>4 MB</></P>
+			</T>
+		</A>
+		<I>
+			<Q class="type:x-xmb/folder-pixmap" key="player000" attr="player000" src="#player000_link"/><!-- TEE-Witch-PS3 -->
+			<Q class="type:x-xmb/folder-pixmap" key="player001" attr="player001" src="#player001_link"/><!-- TEE-Vanced YT Player -->
+			<Q class="type:x-xmb/folder-pixmap" key="player002" attr="player002" src="#player002_link"/><!-- Yo! Player by mohasi -->
+			<Q class="type:x-xmb/folder-pixmap" key="player003" attr="player003" src="#player003_link"/><!-- CRTube -->
+			<Q class="type:x-xmb/folder-pixmap" key="player004" attr="player004" src="#player004_link"/><!-- Movian M7 -->
+			<Q class="type:x-xmb/folder-pixmap" key="player005" attr="player005" src="#player005_link"/><!-- Movian Next -->
+			<Q class="type:x-xmb/folder-pixmap" key="player006" attr="player006" src="#player006_link"/><!-- PS3MIO -->
+			<Q class="type:x-xmb/folder-pixmap" key="player007" attr="player007" src="#player007_link"/><!-- JellyFin-PS3 -->
+			<Q class="type:x-xmb/folder-pixmap" key="player008" attr="player008" src="#player008_link"/><!-- Spotify-PS3 -->
+			<Q class="type:x-xmb/folder-pixmap" key="player009" attr="player009" src="#player009_link"/><!-- RenPy Player by mohasi -->
+			<Q class="type:x-xmb/folder-pixmap" key="player010" attr="player010" src="#player010_link"/><!-- Neon Lounge -->
+			<Q class="type:x-xmb/folder-pixmap" key="player011" attr="player011" src="#player011_link"/><!-- ps3-airplay-receiver -->
+			<Q class="type:x-xmb/folder-pixmap" key="player012" attr="player012" src="#player012_link"/><!-- air-ps3-visualizer -->
+			<Q class="type:x-xmb/folder-pixmap" key="player013" attr="player013" src="#player013_link"/><!-- Resonant for Plex -->
+		</I>
+	</V>
+
+	<!-- TEE-Witch-PS3 -->
+	<V id="player000_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/TEE-Witch-PS3.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/TEE-Witch-PS3.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>HB0001-TEEW00001_00-TEEWITCHPS300001</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- TEE-Vanced YT Player -->
+	<V id="player001_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/TEE-Vanced-PS3.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/TEE-Vanced-PS3.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>HB0001-TEEV00001_00-TEEVANCEDPS30001</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- Yo! Player by mohasi -->
+	<V id="player002_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-yo-player.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-yo-player.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>HB0001-YOPLAYER1_00-YOPLAYERHB000001</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- CRTube -->
+	<V id="player003_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/crtube.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/crtube.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-CRTUBE001_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- Movian -->
+	<V id="player004_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/movianM7-deank-playstation3.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/movianM7-deank-playstation3.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-HTSS00003_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- Movian Next -->
+	<V id="player005_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/movian-next.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/movian-next.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-HTSS00004_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- PS3MIO -->
+	<V id="player006_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ps3mio.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ps3mio.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-HTSS00004_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- JellyFin-PS3 -->
+	<V id="player007_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/JellyFin-PS3.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/JellyFin-PS3.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-JFPS30000_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- Spotify-PS3 -->
+	<V id="player008_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/Spotify-PS3.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/Spotify-PS3.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-SPPS30000_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- RenPy Player by mohasi -->
+	<V id="player009_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-renpy-player.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/mohasi-renpy-player.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>HB0002-RENPLAY01_00-RENPYPLAYERHB001</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- Neon Lounge -->
+	<V id="player010_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/NeonLounge.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/NeonLounge.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-SVIZ00001_00-NEONLOUNGE000001</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- ps3-airplay-receiver -->
+	<V id="player011_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ps3-airplay-receiver.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ps3-airplay-receiver.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-AIRPLAY02_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- air-ps3-visualizer -->
+	<V id="player012_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/air-ps3-visualizer.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/air-ps3-visualizer.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-AIRPLAY03_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- Resonant for Plex -->
+	<V id="player013_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/Resonant.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/Resonant.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-RSNT26033_00-0000000000000000</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>

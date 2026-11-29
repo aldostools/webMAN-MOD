@@ -205,7 +205,7 @@ static const u32 NOSND = (S_IRGRP | S_IWGRP | S_IXGRP | S_IROTH | S_IWOTH | S_IX
 #define WM_FILE_REQUEST		(0xC0FEBEB0)
 
 //#define FIX_CLOCK_DATE	0x00E2F5F39149D000ULL // 2025_05_25
-#define FIX_CLOCK_DATE		0x00E2F6D0D98AF000ULL // 2025_06_05
+#define FIX_CLOCK_DATE		0x00E31EEEEEEEE000ULL // 2026_10_28
 
 static u8 profile = 0; // 0 = default, 1-4 = user profiles, 5 = all profiles
 
