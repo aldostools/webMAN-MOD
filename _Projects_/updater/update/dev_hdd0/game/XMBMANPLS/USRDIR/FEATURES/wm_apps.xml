@@ -632,6 +632,14 @@
 				<P key="title"><>Install ps3-updatelist.txt</></P>
 				<P key="info"><>CFW or HEN. Blocks OFW updates & lets log into PSN from older FW versions</></P>
 			</T>
+			<T key="mod00C" include="inc">
+				<P key="title"><>Install default boot_plugins.txt</></P>
+				<P key="info"><>CFW or HEN. Load /dev_hdd0/plugins/webftp_server.sprx on startup</></P>
+			</T>
+			<T key="mod00D" include="inc">
+				<P key="title"><>Install boot_plugins.txt for Lite Edition</></P>
+				<P key="info"><>CFW or HEN. Load /dev_hdd0/plugins/webftp_server_lite.sprx on startup</></P>
+			</T>
 			<T key="mod001" include="inc">
 				<P key="title"><>Install webMAN LaunchPad for 4.91 or later</></P>
 				<P key="info"><>CFW or HEN. Requires /dev_blind enabled</></P>
@@ -2200,8 +2208,16 @@ SQUARE + START toggle fan mode</></P>
 				<P key="info"><>2.4 MB</></P>
 			</T>
 			<T key="mgr006" include="inc">
+				<P key="title"><>Prism</></P>
+				<P key="info"><>11 MB</></P>
+			</T>
+			<T key="mgr007" include="inc">
 				<P key="title"><>DeepPlay</></P>
 				<P key="info"><>22 MB</></P>
+			</T>
+			<T key="mgr008" include="inc">
+				<P key="title"><>DeepWater</></P>
+				<P key="info"><>30 MB</></P>
 			</T>
 
 			<T key="mgr011" include="inc">
@@ -2282,7 +2298,9 @@ SQUARE + START toggle fan mode</></P>
 			<Q class="type:x-xmb/folder-pixmap" key="mgr003" attr="mgr003" src="#mgr003_link"/><!-- RetroPlay 1 -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr004" attr="mgr004" src="#mgr004_link"/><!-- SpookyFlow -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr005" attr="mgr005" src="#mgr005_link"/><!-- PS Dashboard -->
-			<Q class="type:x-xmb/folder-pixmap" key="mgr006" attr="mgr006" src="#mgr006_link"/><!-- DeepPlay -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr006" attr="mgr006" src="#mgr006_link"/><!-- Prism -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr007" attr="mgr007" src="#mgr007_link"/><!-- DeepPlay -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr008" attr="mgr008" src="#mgr008_link"/><!-- DeepWater -->
 
 			<Q class="type:x-xmb/folder-pixmap" key="mgr011" attr="mgr011" src="#mgr011_link"/><!-- File Manager by CRUYFFORD7 -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr012" attr="mgr012" src="#mgr012_link"/><!-- File Manager by mohasi -->
@@ -2396,8 +2414,23 @@ SQUARE + START toggle fan mode</></P>
 		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
 	</V>
 
-	<!-- DeepPlay  -->
+	<!-- Prism -->
 	<V id="mgr006_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/Prism.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/Prism.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-PRSM00001_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- DeepPlay  -->
+	<V id="mgr007_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
@@ -2405,6 +2438,21 @@ SQUARE + START toggle fan mode</></P>
 				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/DeepPlay.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
 				<P key="content_id"><>HB0001-DEEPPLAY1_00-DEEPPLAYHB000001</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- DeepWater  -->
+	<V id="mgr008_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/DeepWater.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/DeepWater.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>HB0001-DEEPWATR1_00-DEEPWATERTEST001</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>
@@ -2679,83 +2727,103 @@ SQUARE + START toggle fan mode</></P>
 				<P key="icon"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 			<T key="player000" include="inc">
-				<P key="title"><>TEE Witch PS3</></P>
-				<P key="info"><>307 KB</></P>
+				<P key="title"><>TEE Media Player</></P>
+				<P key="info"><>3.9 MB - Play Matroska / MP4 / MOV / WebM / IVF / HEVC up to 4K</></P>
 			</T>
 			<T key="player001" include="inc">
+				<P key="title"><>TEE Witch PS3</></P>
+				<P key="info"><>1.8 MB</></P>
+			</T>
+			<T key="player002" include="inc">
 				<P key="title"><>TEE-Vanced YT Player</></P>
 				<P key="info"><>1.5 MB - 2160P support</></P>
 			</T>
-			<T key="player002" include="inc">
+			<T key="player003" include="inc">
 				<P key
 				="title"><>Yo! Player by mohasi</></P>
 				<P key="info"><>402 KB</></P>
 			</T>
-			<T key="player003" include="inc">
+			<T key="player004" include="inc">
 				<P key="title"><>CRTube</></P>
 				<P key="info"><>1.5 MB</></P>
 			</T>
-			<T key="player004" include="inc">
+			<T key="player005" include="inc">
 				<P key="title"><>Movian M7</></P>
 				<P key="info"><>10.7 MB</></P>
 			</T>
-			<T key="player005" include="inc">
+			<T key="player006" include="inc">
 				<P key="title"><>Movian Next</></P>
 				<P key="info"><>7.6 MB</></P>
 			</T>
-			<T key="player006" include="inc">
+			<T key="player007" include="inc">
 				<P key="title"><>PS3MIO</></P>
 				<P key="info"><>7.4 MB</></P>
 			</T>
-			<T key="player007" include="inc">
+			<T key="player008" include="inc">
 				<P key="title"><>JellyFin-PS3</></P>
 				<P key="info"><>3 MB</></P>
 			</T>
-			<T key="player008" include="inc">
+			<T key="player009" include="inc">
 				<P key="title"><>Spotify-PS3</></P>
 				<P key="info"><>4 MB</></P>
 			</T>
-			<T key="player009" include="inc">
+			<T key="player010" include="inc">
 				<P key="title"><>RenPy Player by mohasi</></P>
 				<P key="info"><>307 KB</></P>
 			</T>
-			<T key="player010" include="inc">
+			<T key="player011" include="inc">
 				<P key="title"><>Neon Lounge</></P>
 				<P key="info"><>32.1 MB</></P>
 			</T>
-			<T key="player011" include="inc">
+			<T key="player012" include="inc">
 				<P key="title"><>PS3 Airplay Receiver</></P>
 				<P key="info"><>3.8 MB</></P>
 			</T>
-			<T key="player012" include="inc">
+			<T key="player013" include="inc">
 				<P key="title"><>Air PS3 Visualizer</></P>
 				<P key="info"><>3.2 MB</></P>
 			</T>
-			<T key="player013" include="inc">
+			<T key="player014" include="inc">
 				<P key="title"><>Resonant for Plex</></P>
 				<P key="info"><>4 MB</></P>
 			</T>
 		</A>
 		<I>
-			<Q class="type:x-xmb/folder-pixmap" key="player000" attr="player000" src="#player000_link"/><!-- TEE-Witch-PS3 -->
-			<Q class="type:x-xmb/folder-pixmap" key="player001" attr="player001" src="#player001_link"/><!-- TEE-Vanced YT Player -->
-			<Q class="type:x-xmb/folder-pixmap" key="player002" attr="player002" src="#player002_link"/><!-- Yo! Player by mohasi -->
-			<Q class="type:x-xmb/folder-pixmap" key="player003" attr="player003" src="#player003_link"/><!-- CRTube -->
-			<Q class="type:x-xmb/folder-pixmap" key="player004" attr="player004" src="#player004_link"/><!-- Movian M7 -->
-			<Q class="type:x-xmb/folder-pixmap" key="player005" attr="player005" src="#player005_link"/><!-- Movian Next -->
-			<Q class="type:x-xmb/folder-pixmap" key="player006" attr="player006" src="#player006_link"/><!-- PS3MIO -->
-			<Q class="type:x-xmb/folder-pixmap" key="player007" attr="player007" src="#player007_link"/><!-- JellyFin-PS3 -->
-			<Q class="type:x-xmb/folder-pixmap" key="player008" attr="player008" src="#player008_link"/><!-- Spotify-PS3 -->
-			<Q class="type:x-xmb/folder-pixmap" key="player009" attr="player009" src="#player009_link"/><!-- RenPy Player by mohasi -->
-			<Q class="type:x-xmb/folder-pixmap" key="player010" attr="player010" src="#player010_link"/><!-- Neon Lounge -->
-			<Q class="type:x-xmb/folder-pixmap" key="player011" attr="player011" src="#player011_link"/><!-- ps3-airplay-receiver -->
-			<Q class="type:x-xmb/folder-pixmap" key="player012" attr="player012" src="#player012_link"/><!-- air-ps3-visualizer -->
-			<Q class="type:x-xmb/folder-pixmap" key="player013" attr="player013" src="#player013_link"/><!-- Resonant for Plex -->
+			<Q class="type:x-xmb/folder-pixmap" key="player000" attr="player000" src="#player000_link"/><!-- TEE-Media-Player-PS3 -->
+			<Q class="type:x-xmb/folder-pixmap" key="player001" attr="player001" src="#player001_link"/><!-- TEE-Witch-PS3 -->
+			<Q class="type:x-xmb/folder-pixmap" key="player002" attr="player002" src="#player002_link"/><!-- TEE-Vanced YT Player -->
+			<Q class="type:x-xmb/folder-pixmap" key="player003" attr="player003" src="#player003_link"/><!-- Yo! Player by mohasi -->
+			<Q class="type:x-xmb/folder-pixmap" key="player004" attr="player004" src="#player004_link"/><!-- CRTube -->
+			<Q class="type:x-xmb/folder-pixmap" key="player005" attr="player005" src="#player005_link"/><!-- Movian M7 -->
+			<Q class="type:x-xmb/folder-pixmap" key="player006" attr="player006" src="#player006_link"/><!-- Movian Next -->
+			<Q class="type:x-xmb/folder-pixmap" key="player007" attr="player007" src="#player007_link"/><!-- PS3MIO -->
+			<Q class="type:x-xmb/folder-pixmap" key="player008" attr="player008" src="#player008_link"/><!-- JellyFin-PS3 -->
+			<Q class="type:x-xmb/folder-pixmap" key="player009" attr="player009" src="#player009_link"/><!-- Spotify-PS3 -->
+			<Q class="type:x-xmb/folder-pixmap" key="player010" attr="player010" src="#player010_link"/><!-- RenPy Player by mohasi -->
+			<Q class="type:x-xmb/folder-pixmap" key="player011" attr="player011" src="#player011_link"/><!-- Neon Lounge -->
+			<Q class="type:x-xmb/folder-pixmap" key="player012" attr="player012" src="#player012_link"/><!-- ps3-airplay-receiver -->
+			<Q class="type:x-xmb/folder-pixmap" key="player013" attr="player013" src="#player013_link"/><!-- air-ps3-visualizer -->
+			<Q class="type:x-xmb/folder-pixmap" key="player014" attr="player014" src="#player014_link"/><!-- Resonant for Plex -->
 		</I>
 	</V>
 
-	<!-- TEE-Witch-PS3 -->
+	<!-- TEE-Media-Player-PS3 -->
 	<V id="player000_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/TEE-Media-Player-PS3.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/TEE-Media-Player-PS3.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-TEEM00001_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- TEE-Witch-PS3 -->
+	<V id="player001_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
@@ -2770,7 +2838,7 @@ SQUARE + START toggle fan mode</></P>
 	</V>
 
 	<!-- TEE-Vanced YT Player -->
-	<V id="player001_link">
+	<V id="player002_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
@@ -2785,7 +2853,7 @@ SQUARE + START toggle fan mode</></P>
 	</V>
 
 	<!-- Yo! Player by mohasi -->
-	<V id="player002_link">
+	<V id="player003_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
@@ -2800,7 +2868,7 @@ SQUARE + START toggle fan mode</></P>
 	</V>
 
 	<!-- CRTube -->
-	<V id="player003_link">
+	<V id="player004_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
@@ -2815,7 +2883,7 @@ SQUARE + START toggle fan mode</></P>
 	</V>
 
 	<!-- Movian -->
-	<V id="player004_link">
+	<V id="player005_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
@@ -2830,7 +2898,7 @@ SQUARE + START toggle fan mode</></P>
 	</V>
 
 	<!-- Movian Next -->
-	<V id="player005_link">
+	<V id="player006_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
@@ -2845,7 +2913,7 @@ SQUARE + START toggle fan mode</></P>
 	</V>
 
 	<!-- PS3MIO -->
-	<V id="player006_link">
+	<V id="player007_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
@@ -2860,7 +2928,7 @@ SQUARE + START toggle fan mode</></P>
 	</V>
 
 	<!-- JellyFin-PS3 -->
-	<V id="player007_link">
+	<V id="player008_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
@@ -2875,7 +2943,7 @@ SQUARE + START toggle fan mode</></P>
 	</V>
 
 	<!-- Spotify-PS3 -->
-	<V id="player008_link">
+	<V id="player009_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
@@ -2890,7 +2958,7 @@ SQUARE + START toggle fan mode</></P>
 	</V>
 
 	<!-- RenPy Player by mohasi -->
-	<V id="player009_link">
+	<V id="player010_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
@@ -2905,7 +2973,7 @@ SQUARE + START toggle fan mode</></P>
 	</V>
 
 	<!-- Neon Lounge -->
-	<V id="player010_link">
+	<V id="player011_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
@@ -2920,7 +2988,7 @@ SQUARE + START toggle fan mode</></P>
 	</V>
 
 	<!-- ps3-airplay-receiver -->
-	<V id="player011_link">
+	<V id="player012_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
@@ -2935,7 +3003,7 @@ SQUARE + START toggle fan mode</></P>
 	</V>
 
 	<!-- air-ps3-visualizer -->
-	<V id="player012_link">
+	<V id="player013_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
@@ -2950,7 +3018,7 @@ SQUARE + START toggle fan mode</></P>
 	</V>
 
 	<!-- Resonant for Plex -->
-	<V id="player013_link">
+	<V id="player014_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>

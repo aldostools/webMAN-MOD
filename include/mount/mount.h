@@ -1765,7 +1765,8 @@ mounting_done:
 		if(oc)
 		{
 			u16 mhz = (u16)(val(oc + 4)); overclock(mhz, 0); // set gpu core clock speed
-			oc = strchr(oc, '-'); if(oc) {mhz = (u16)(val(oc + 1)); overclock(mhz, 1);} // (optional) set gpu vram clock speed
+			oc = strchr(oc, '-'); if(oc) {mhz = (u16)(val(++oc)); overclock(mhz, 1);		// (optional) set gpu vram clock speed 1
+			oc = strchr(oc, '-'); if(oc) {mhz = (u16)(val(++oc)); overclock(mhz, 2);}}	// (optional) set gpu vram clock speed 2
 			show_rsxclock(data); pergame_overclocking = true;
 		}
 	}
