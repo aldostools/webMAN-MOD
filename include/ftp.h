@@ -42,9 +42,9 @@ static sys_semaphore_t g_sem_transfer_limit = SYS_SEMAPHORE_ID_INVALID;
 #define MAX_FTP_TRANSFERS 2 // Max 2 concurrent transfers
 #define MAX_TRANSFER_WAIT 15000000 // 15 seconds
 
-static u8 parsePath(char *absPath_s, const char *path, const char *cwd, bool scan)
+static void parsePath(char *absPath_s, const char *path, const char *cwd, bool scan)
 {
-	if(!absPath_s || !path || !cwd) return 0;
+	if(!absPath_s || !path || !cwd) return;
 
 	if(*path == '/')
 	{
@@ -52,7 +52,7 @@ static u8 parsePath(char *absPath_s, const char *path, const char *cwd, bool sca
 
 		normalize_path(absPath_s, true);
 
-		if(islike(path, "/dev_blind")) {mount_device("/dev_blind", NULL, NULL); filepath_check(absPath_s); return 1;}
+		if(islike(path, "/dev_blind")) {mount_device("/dev_blind", NULL, NULL); filepath_check(absPath_s); return;}
 		if(islike(path, "/dev_hdd1") )  mount_device("/dev_hdd1",  NULL, NULL);
 	}
 	else
@@ -72,7 +72,7 @@ static u8 parsePath(char *absPath_s, const char *path, const char *cwd, bool sca
 		if(not_exists(absPath_s))
 		{
 			strcpy(absPath_s, path); check_path_alias(absPath_s); filepath_check(absPath_s);
-			if(file_exists(absPath_s)) return 0;
+			if(file_exists(absPath_s)) return;
 
 			normalize_path((char*)cwd, false);
 			
@@ -93,17 +93,17 @@ static u8 parsePath(char *absPath_s, const char *path, const char *cwd, bool sca
 
 	filepath_check(absPath_s);
 
-	return 0;
+	return;
 }
 
-static u8 findPath(char *absPath_s, const char *path, const char* cwd)
+static void findPath(char *absPath_s, const char *path, const char* cwd)
 {
-	return parsePath(absPath_s, path, cwd, true);
+	parsePath(absPath_s, path, cwd, true);
 }
 
-static u8 absPath(char *absPath_s, const char *path, const char* cwd)
+static void absPath(char *absPath_s, const char *path, const char* cwd)
 {
-	return parsePath(absPath_s, path, cwd, false);
+	parsePath(absPath_s, path, cwd, false);
 }
 
 static int ssplit(const char *str, char *left, u16 lmaxlen, char *right, u16 rmaxlen)
@@ -424,7 +424,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 					{
 						if(split)
 						{
-							u8 is_dev_blind = absPath(filename, param, cwd);
+							absPath(filename, param, cwd); u8 is_dev_blind = islike(filename, "/dev_blind");
 
 							int err = FAILED, is_append = _IS(cmd, "APPE");
 

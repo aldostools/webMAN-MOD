@@ -2920,7 +2920,7 @@ SQUARE + START toggle fan mode</></P>
 				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ps3mio.pkg</></P>
 				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ps3mio.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>UP0001-HTSS00004_00-0000000000000000</></P>
+				<P key="content_id"><>UP0001-PS3M00001_00-0000000000000000</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>
