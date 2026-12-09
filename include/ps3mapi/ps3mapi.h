@@ -698,7 +698,7 @@ static u8 add_proc_list(char *buffer, char *html, u32 *proc_id, u8 src)
 
 	if(src < 3)
 	{
-		if(!payload_ps3hen)
+		if(!payload_ps3hen || IS_HEN_LV1_AVAILABLE)
 			add_option_item(LV1, "LV1 Memory", (pid == LV1), buffer);
 			add_option_item(LV2, "LV2 Memory", (pid == LV2), buffer);
 		if(src == 1)

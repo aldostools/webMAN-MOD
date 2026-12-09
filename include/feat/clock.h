@@ -240,7 +240,11 @@ static void fix_clock(char *newDate)
 static void update_clock_from_server_time(char *data)
 {
 	char url[80];
+	#ifdef ENGLISH_ONLY
+	strcpy(url, "http://ps3.aldostools.org/date.php");
+	#else
 	language("DATE_URL", url, "http://ps3.aldostools.org/date.php"); // get custom URL for /fixclock.ps3
+	#endif
 	if(get_server_data(url, data, 250))
 	{
 		fix_clock(data);

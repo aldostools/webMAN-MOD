@@ -99,16 +99,17 @@ static void restore_cfw_syscalls(void)
 		peekq = lv2_peek_hen;
 		pokeq = lv2_poke_hen;
 		lv2_poke_fan = lv2_poke_fan_hen;
+		peek_lv1 = lv1_peek_hen;
+		poke_lv1 = lv1_poke_hen;
 	}
 	else
 	{
 		peekq = lv2_peek_cfw;
 		pokeq = lv2_poke_cfw;
 		lv2_poke_fan =  lv2_poke_cfw;
+		peek_lv1 = lv1_peek_cfw;
+		poke_lv1 = lv1_poke_cfw;
 	}
-
-	peek_lv1 = lv1_peek_cfw;
-	poke_lv1 = lv1_poke_cfw;
 }
 
 #endif // #ifdef PS3MAPI
@@ -271,7 +272,7 @@ static bool block_url(u64 addr, u64 value)
 
 static void block_online_servers(bool notify)
 {
-	if(payload_ps3hen) return; // not allowed due poke LV1 requirement
+	if(payload_ps3hen && !IS_HEN_LV1_AVAILABLE) return; // not allowed due poke LV1 requirement
 
 	if(url_count == 0)
 	{

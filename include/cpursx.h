@@ -794,7 +794,7 @@ static void show_wm_version(char *param)
 	if(payload_ps3hen)
 	{
 		sprintf(param,	"%s\n"
-						"%s %s", WM_APP_VERSION, cfw_info + 4, STR_ENABLED);
+						"%s %s", WM_APP_VERSION, cfw_info + 4, IS_HEN_LV1_AVAILABLE ? " + LV1" : STR_ENABLED);
 	}
 	else
 	{

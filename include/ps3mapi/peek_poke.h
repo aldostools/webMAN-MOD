@@ -10,8 +10,8 @@
 #define PS3MAPI_OPCODE_LV1_POKE			0x1009
 
 #define SYSCALL8_OPCODE_PS3MAPI			0x7777
-#define PS3MAPI_OPCODE_LV1_POKE			0x1009
 
+#define IS_HEN_LV1_AVAILABLE			(lv1_peek_cfw(0x250) == 0xddccbbaa44332211)
 #define CFW_SYSCALLS_REMOVED(a)			((lv2_peek_hen(a) & 0xFFFFFFFFFF000000ULL) != BASE_MEMORY)
 
 /////////////////// LV1 PEEK //////////////////////

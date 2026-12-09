@@ -778,12 +778,16 @@
 			<T key="mod113" include="inc">
 				<P key="title"><>[PS1 NETEMU] Install ps1_netemu with nearest-neighbor interpolation + no dithering filter</></P>
 			</T>
+			<T key="mod114" include="inc">
+				<P key="title"><>[PS1 NETEMU] Install ps1_netemu patcher by orenatobr</></P>
+			</T>
 		</A>
 		<I>
 			<Q class="type:x-xmb/folder-pixmap" key="mod110" attr="mod110" src="#mod110_link"/>
 			<Q class="type:x-xmb/folder-pixmap" key="mod111" attr="mod111" src="#mod111_link"/>
 			<Q class="type:x-xmb/folder-pixmap" key="mod112" attr="mod112" src="#mod112_link"/>
 			<Q class="type:x-xmb/folder-pixmap" key="mod113" attr="mod113" src="#mod113_link"/>
+			<Q class="type:x-xmb/folder-pixmap" key="mod114" attr="mod114" src="#mod114_link"/>
 		</I>
 	</V>
 
@@ -793,16 +797,16 @@
 				<P key="icon"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 				<P key="info"><>CFW Only. Requires /dev_blind enabled</></P>
 			</T>
-			<T key="mod114" include="inc">
+			<T key="mod115" include="inc">
 				<P key="title"><>[PS1 EMU] Install ps1_emu with scanline filtering</></P>
 			</T>
-			<T key="mod115" include="inc">
+			<T key="mod116" include="inc">
 				<P key="title"><>[PS1 EMU] Install ps1_emu with scanline 85% filter</></P>
 			</T>
 		</A>
 		<I>
-			<Q class="type:x-xmb/folder-pixmap" key="mod114" attr="mod114" src="#mod114_link"/>
 			<Q class="type:x-xmb/folder-pixmap" key="mod115" attr="mod115" src="#mod115_link"/>
+			<Q class="type:x-xmb/folder-pixmap" key="mod116" attr="mod116" src="#mod116_link"/>
 		</I>
 	</V>
 
@@ -850,6 +854,9 @@
 			<T key="mod128" include="inc">
 				<P key="title"><>[PS2 NETEMU] Install ps2_netemu with Temperature Mod + Debug Menu</></P>
 			</T>
+			<T key="mod129" include="inc">
+				<P key="title"><>[PS2 NETEMU] Install ps2_netemu patcher by orenatobr</></P>
+			</T>
 		</A>
 		<I>
 			<Q class="type:x-xmb/folder-pixmap" key="mod12C" attr="mod12C" src="#mod12C_link"/>
@@ -864,6 +871,7 @@
 			<Q class="type:x-xmb/folder-pixmap" key="mod126" attr="mod126" src="#mod126_link"/>
 			<Q class="type:x-xmb/folder-pixmap" key="mod127" attr="mod127" src="#mod127_link"/>
 			<Q class="type:x-xmb/folder-pixmap" key="mod128" attr="mod128" src="#mod128_link"/>
+			<Q class="type:x-xmb/folder-pixmap" key="mod129" attr="mod129" src="#mod129_link"/>
 		</I>
 	</V>
 
@@ -1208,6 +1216,20 @@ SQUARE + START toggle fan mode</></P>
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/MODS/ps1_netemu_patcher_by_orenatobr.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/MODS/ps1_netemu_patcher_by_orenatobr.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-PS1NMPTCH_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<V id="mod115_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
 				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/MODS/install_ps1_emu_scanlines-req_dev_blind_enabled.pkg</></P>
 				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/MODS/install_ps1_emu_scanlines-req_dev_blind_enabled.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
@@ -1218,7 +1240,7 @@ SQUARE + START toggle fan mode</></P>
 		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
 	</V>
 
-	<V id="mod115_link">
+	<V id="mod116_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
@@ -1394,6 +1416,20 @@ SQUARE + START toggle fan mode</></P>
 				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/MODS/install_ps2_netemu_temp_dbg-req_dev_blind_enabled.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
 				<P key="content_id"><>CUSTOM-INSTALLER_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<V id="mod129_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/MODS/ps2_netemu_patcher_by_orenatobr.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/MODS/ps2_netemu_patcher_by_orenatobr.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-PS2NMPTCH_00-0000000000000000</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>
@@ -2290,6 +2326,10 @@ SQUARE + START toggle fan mode</></P>
 				<P key="title"><>Boot Gallery</></P>
 				<P key="info"><>16 MB</></P>
 			</T>
+			<T key="mgr034" include="inc">
+				<P key="title"><>PS3 PlayTime Tracker</></P>
+				<P key="info"><>0.3 MB</></P>
+			</T>
 		</A>
 		<I>
 			<Q class="type:x-xmb/folder-pixmap" key="mgr000" attr="mgr000" src="#mgr000_link"/><!-- multiMAN -->
@@ -2321,6 +2361,7 @@ SQUARE + START toggle fan mode</></P>
 			<Q class="type:x-xmb/folder-pixmap" key="mgr031" attr="mgr031" src="#mgr031_link"/><!-- HomeTidy -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr032" attr="mgr032" src="#mgr032_link"/><!-- SaberPlugins -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr033" attr="mgr033" src="#mgr033_link"/><!-- Boot Gallery -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr034" attr="mgr034" src="#mgr034_link"/><!-- PS3 PlayTime Tracker -->
 		</I>
 	</V>
 
@@ -2700,7 +2741,7 @@ SQUARE + START toggle fan mode</></P>
 	</V>
 
 	<!-- Boot Gallery -->
-	<V id="mgr032_link">
+	<V id="mgr033_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
@@ -2708,6 +2749,21 @@ SQUARE + START toggle fan mode</></P>
 				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/BootGallery.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
 				<P key="content_id"><>UP0001-BGAL00001_00-BOOTGALLERY00001</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- PS3 PlayTime Tracker -->
+	<V id="mgr034_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PS3.PlayTimeTracker.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PS3.PlayTimeTracker.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-GOWITHME0_00-0000000000000000</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>
@@ -2787,6 +2843,10 @@ SQUARE + START toggle fan mode</></P>
 				<P key="title"><>Resonant for Plex</></P>
 				<P key="info"><>4 MB</></P>
 			</T>
+			<T key="player015" include="inc">
+				<P key="title"><>Monochrome PS3</></P>
+				<P key="info"><>1.6 MB</></P>
+			</T>
 		</A>
 		<I>
 			<Q class="type:x-xmb/folder-pixmap" key="player000" attr="player000" src="#player000_link"/><!-- TEE-Media-Player-PS3 -->
@@ -2804,6 +2864,7 @@ SQUARE + START toggle fan mode</></P>
 			<Q class="type:x-xmb/folder-pixmap" key="player012" attr="player012" src="#player012_link"/><!-- ps3-airplay-receiver -->
 			<Q class="type:x-xmb/folder-pixmap" key="player013" attr="player013" src="#player013_link"/><!-- air-ps3-visualizer -->
 			<Q class="type:x-xmb/folder-pixmap" key="player014" attr="player014" src="#player014_link"/><!-- Resonant for Plex -->
+			<Q class="type:x-xmb/folder-pixmap" key="player015" attr="player015" src="#player015_link"/><!-- Monochrome PS3 -->
 		</I>
 	</V>
 
@@ -3032,6 +3093,21 @@ SQUARE + START toggle fan mode</></P>
 		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
 	</V>
 
+	<!-- Monochrome PS3 -->
+	<V id="player015_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/monochrome_ps3.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/monochrome_ps3.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-MONO00024_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
 	<!-- Emulators -->
 	<V id="seg_emulators">
 		<I>
@@ -3128,16 +3204,30 @@ SQUARE + START toggle fan mode</></P>
 				<P key="title"><>PSXONPS3 by Calyps0man</></P>
 				<P key="info"><>1.5 MB - PSX emulator</></P>
 			</T>
+			<T key="emu021" include="inc">
+				<P key="title"><>PCSX Rearmed-PS3 by fendimaharsi0-sketch</></P>
+				<P key="info"><>17.8 MB - PSX emulator - Fork of PSXONPS3</></P>
+			</T>
+			<T key="emu022" include="inc">
+				<P key="title"><>NotDC AW-PS3 by ez2torta</></P>
+				<P key="info"><>3.5 MB - Dreamcast emulator - Fork of NotDC</></P>
+			</T>
+			<T key="emu023" include="inc">
+				<P key="title"><>PS3VecX by tbwcjw</></P>
+				<P key="info"><>1 MB - Vectrex emulator</></P>
+			</T>
 		</A>
 		<I>
 			<Q class="type:x-xmb/folder-pixmap" key="emu000" attr="emu000" src="#emu000_link"/><!-- RetroArch CE -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu001" attr="emu001" src="#emu001_link"/><!-- RetroArch PS3 Overlays -->
-			<Q class="type:x-xmb/folder-pixmap" key="emu020" attr="emu020" src="#emu020_link"/><!-- PSXONPS3 -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu002" attr="emu002" src="#emu002_link"/><!-- PPPSSPP PS3 -->
+			<Q class="type:x-xmb/folder-pixmap" key="emu020" attr="emu020" src="#emu020_link"/><!-- PSXONPS3 -->
+			<Q class="type:x-xmb/folder-pixmap" key="emu021" attr="emu021" src="#emu021_link"/><!-- PCSX-Rearmed-PS3 -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu003" attr="emu003" src="#emu003_link"/><!-- salsaDS -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu004" attr="emu004" src="#emu004_link"/><!-- salsa64 -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu005" attr="emu005" src="#emu005_link"/><!-- Cell64 -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu006" attr="emu006" src="#emu006_link"/><!-- NotDC -->
+			<Q class="type:x-xmb/folder-pixmap" key="emu022" attr="emu022" src="#emu022_link"/><!-- NotDC AW -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu007" attr="emu007" src="#emu007_link"/><!-- ScummVM -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu010" attr="emu010" src="#emu010_link"/><!-- pNES -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu011" attr="emu011" src="#emu011_link"/><!-- pSNES -->
@@ -3151,6 +3241,7 @@ SQUARE + START toggle fan mode</></P>
 			<Q class="type:x-xmb/folder-pixmap" key="emu019" attr="emu019" src="#emu019_link"/><!-- Pluffle3 -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu008" attr="emu008" src="#emu008_link"/><!-- PicoDrive -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu009" attr="emu009" src="#emu009_link"/><!-- UAE4ALL2HD -->
+			<Q class="type:x-xmb/folder-pixmap" key="emu023" attr="emu023" src="#emu023_link"/><!-- ps3vecX -->
 		</I>
 	</V>
 
@@ -3463,6 +3554,51 @@ SQUARE + START toggle fan mode</></P>
 				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/RetroArch_CE/psxonps3.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
 				<P key="content_id"><>UP0001-PCSR00001_00-0000000000000001</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- PCSX-Rearmed-PS3 -->
+	<V id="emu021_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/RetroArch_CE/pcsx-rearmed-ps3.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/RetroArch_CE/pcsx-rearmed-ps3.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-PCSR00002_00-0000000000000001</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- NotDC AW -->
+	<V id="emu022_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/RetroArch_CE/NotDC_AW_ps3.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/RetroArch_CE/NotDC_AW_ps3.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-NOTDCAW01_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+	
+	<!-- ps3vecX -->
+	<V id="emu023_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/RetroArch_CE/ps3vecX.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/RetroArch_CE/ps3vecX.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-PS3VECX01_00-0000000000000000</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>

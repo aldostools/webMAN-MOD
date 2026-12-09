@@ -243,6 +243,7 @@ static void parse_script(const char *script_file, bool check_running)
 						if(_islike(line, "Debug"))   {ret = isCobraDebug;} else
 						if(_islike(line, "Mamba"))   {ret = is_mamba;} else
 						if(_islike(line, "PS3HEN"))  {ret = payload_ps3hen;} else
+						if(_islike(line, "LV1"))     {ret = !payload_ps3hen || IS_HEN_LV1_AVAILABLE;} else
 						#endif
 						#ifdef OVERCLOCKING
 						if(_islike(line, "Overclock")) {ret = !((get_rsxclock(GPU_CORE_CLOCK) == 500) && (get_rsxclock(GPU_VRAM_CLOCK) == 650));} else
