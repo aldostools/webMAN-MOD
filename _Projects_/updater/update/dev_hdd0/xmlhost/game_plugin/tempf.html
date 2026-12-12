@@ -2,7 +2,6 @@
 <html>
 <head>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-	<meta http-equiv="refresh" content="15" />
 	<title>webMAN MOD</title>
 </head>
 <body bgcolor="#000" onload="initScriptedGauges();">
@@ -165,7 +164,7 @@ function initScriptedGauges() {
 		renderTo: 'temp1f',
 		width: 600,
 		height: 180,
-		units: 'CPU: ' + cpu + '°F',
+		units: 'CPU: ' + Math.round((cpu*1.8)+32) + '°F',
 		title: '',
 		value: (cpu*1.8)+32,
 		minValue: 60,
@@ -200,7 +199,7 @@ function initScriptedGauges() {
 		renderTo: 'temp2f',
 		width: 600,
 		height: 180,
-		units: 'RSX: ' + rsx + '°F',
+		units: 'RSX: ' + Math.round((rsx*1.8)+32) + '°F',
 		title: '',
 		value: (rsx*1.8)+32,
 		minValue: 60,
@@ -239,6 +238,41 @@ function initScriptedGauges() {
 
 	if(fan) document.cookie = "fan="+fan.toString()+";rsx="+rsx.toString()+";cpu="+cpu.toString()+";";
 }
+
+// Refresh the readings in place every 15s instead of reloading the whole page.
+// Requesting the page makes webMAN rewrite temp.js with fresh values; then only temp.js is loaded.
+function plateColor(t) { return t < 60 ? '#004' : t < 70 ? '#242' : t < 80 ? '#c80' : '#800'; }
+
+function applyReadings() {
+	setGaugeValues();
+	if(!cpu && !rsx && !fan) return;
+	t1c.update({ value: cpu, units: 'CPU: ' + cpu + '°C', colorPlate: plateColor(cpu) });
+	t2c.update({ value: rsx, units: 'RSX: ' + rsx + '°C', colorPlate: plateColor(rsx) });
+	t1f.update({ value: (cpu*1.8)+32, units: 'CPU: ' + Math.round((cpu*1.8)+32) + '°F', colorPlate: plateColor(cpu) });
+	t2f.update({ value: (rsx*1.8)+32, units: 'RSX: ' + Math.round((rsx*1.8)+32) + '°F', colorPlate: plateColor(rsx) });
+	fsp.value = fan;
+	document.cookie = "fan="+fan+";rsx="+rsx+";cpu="+cpu+";";
+}
+
+function refreshReadings() {
+	if(document.hidden === true) return; // nothing to show while the tab is hidden
+	var xhr = new XMLHttpRequest();
+	xhr.open('GET', self.location.pathname + '?r=' + Math.random(), true);
+	xhr.onreadystatechange = function() {
+		if(xhr.readyState != 4 || xhr.status != 200) return;
+		var old = document.getElementById('tempjs');
+		if(old) old.parentNode.removeChild(old);
+		var s = document.createElement('script');
+		s.id = 'tempjs';
+		s.src = 'temp.js?r=' + Math.random();
+		s.onload = applyReadings;
+		document.body.appendChild(s);
+	};
+	xhr.send();
+}
+
+setInterval(refreshReadings, 15000);
+document.addEventListener('visibilitychange', function() { if(document.hidden !== true) refreshReadings(); });
 </script>
 <script src="temp.js"></script>
 <script src="gauge.min.js"></script>

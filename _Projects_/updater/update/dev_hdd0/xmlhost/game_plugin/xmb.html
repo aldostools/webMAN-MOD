@@ -1,19 +1,66 @@
 <body bgcolor="#000">
 <center>
-<img id="xmb" src="/browser.ps3$screenshot_xmb?show?fast">
+<img id="xmb">
+<div id="nosupport" style="display:none;color:#ccc;font:16px sans-serif;padding:40px">XMB screenshots are not available in this edition of webMAN MOD.</div>
 </center>
 <iframe id="pad" src="http://pad.aldostools.org/pad2.html" height=600 width=100%></iframe>
 <script>
-
+// Each frame makes the PS3 capture the screen and write a BMP to the HDD, so:
+// - ask for the next frame only after the previous one has arrived (no overlapping captures)
+// - stop asking while the tab is hidden, and resume when it is visible again
 var xmb = document.getElementById('xmb');
-xmb.src = '/browser.ps3$screenshot_xmb?show?fast?rand=' + Math.random();
+var period = 1500, timer = null, loading = false, started = 0, stopped = false;
+var shotUrl = '/browser.ps3$screenshot_xmb?show?fast';
 
-setInterval(function() {
-    var xmb = document.getElementById('xmb');
-    xmb.src = '/browser.ps3$screenshot_xmb?show?fast?rand=' + Math.random();
-}, 1500);
+function isHidden() { return document.hidden === true; }
+
+function next() {
+	timer = null;
+	if(stopped || loading || isHidden()) return;
+	loading = true;
+	started = new Date().getTime();
+	xmb.src = shotUrl + '?rand=' + Math.random();
+}
+
+function done() {
+	loading = false;
+	if(stopped) return;
+	// keep one frame per 1.5s when the PS3 is fast; when it is slow, leave it a short break between captures
+	var wait = Math.max(300, period - (new Date().getTime() - started));
+	if(!timer && !isHidden()) timer = setTimeout(next, wait);
+}
+
+// Editions built without XMB_SCREENSHOT answer with a small HTML page instead of an image.
+// When a frame fails to load, ask once more and look at the reply: an HTML page means the
+// feature is missing, so show a note and stop polling; anything else is a passing error.
+function failed() {
+	var req = new XMLHttpRequest();
+	req.onreadystatechange = function() {
+		if(req.readyState !== 4) return;
+		var type = req.getResponseHeader('Content-Type') || '';
+		if(req.status === 200 && type.indexOf('text/html') === 0) {
+			stopped = true;
+			if(timer) { clearTimeout(timer); timer = null; }
+			xmb.style.display = 'none';
+			document.getElementById('nosupport').style.display = 'block';
+		}
+		done();
+	};
+	req.open('GET', shotUrl + '?rand=' + Math.random(), true);
+	req.send(null);
+}
+
+xmb.onload = done;
+xmb.onerror = failed;
+
+document.addEventListener('visibilitychange', function() {
+	if(isHidden()) { if(timer) { clearTimeout(timer); timer = null; } }
+	else if(!loading && !timer) next();
+});
+
+next();
 
 var width  = document.body.scrollWidth;
 var height = document.body.scrollHeight;
-if(width > height) document.getElementById("pad").height = height - 480; 
+if(width > height) document.getElementById("pad").height = height - 480;
 </script>

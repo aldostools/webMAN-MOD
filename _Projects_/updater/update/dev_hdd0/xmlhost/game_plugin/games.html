@@ -53,6 +53,19 @@ body {
 	opacity: 0.96;
 	object-fit: contain;
 }
+/* pulse of the selected cover: transform only, so the browser does not re-layout the page */
+@-webkit-keyframes wmpulse {
+	0%, 100% { -webkit-transform: translateX(0) scale(1); }
+	50%      { -webkit-transform: translateX(0) scale(0.99); }
+}
+@keyframes wmpulse {
+	0%, 100% { transform: translateX(0) scale(1); }
+	50%      { transform: translateX(0) scale(0.99); }
+}
+body.pulse .carousel img.active {
+	-webkit-animation: wmpulse 0.8s ease-in-out infinite;
+	animation: wmpulse 0.8s ease-in-out infinite;
+}
 .carousel_seg_wm_psx_items img.active {
 	width: 600px;
 	height: 600px;
@@ -742,6 +755,7 @@ window.addEventListener('keydown', function(event) {
 	} else if (event.keyCode === padDown) {
 		//Down Arrow Pressed
 		activeCarousel = 'categories';
+		pulseElement(); // stop the pulse
 		refreshImage2(currentImageIndex2);
 		logDebug("Down Arrow Pressed: Activated Categories carousel");
 	} else if (event.keyCode === padLeft) {
@@ -774,13 +788,29 @@ function pulseValue(imgElement) {
 	return 1;
 }
 
+// Browsers with CSS animations pulse with the wmpulse keyframes (no layout work).
+// Older browsers fall back to the zoom loop, with one timer at most and none while hidden.
+var cssPulse = (function() {
+	var s = document.documentElement.style;
+	return ('animation' in s) || ('webkitAnimation' in s);
+})();
+var pulseTimer = null;
+
 function pulseElement() {
-	if ( (activeCarousel != 'categories') && (images[currentImageIndex] != null) )
+	var on = (activeCarousel != 'categories');
+	if (cssPulse) {
+		document.body.className = on ? 'pulse' : '';
+		return;
+	}
+	if (pulseTimer) { clearTimeout(pulseTimer); pulseTimer = null; }
+	if ( on && (images[currentImageIndex] != null) && (document.hidden !== true) )
 	{
 		images[currentImageIndex].style.zoom = pulseValue(images[currentImageIndex], 0);
-		setTimeout(pulseElement, 200);
+		pulseTimer = setTimeout(pulseElement, 200);
 	}
 }
+
+document.addEventListener('visibilitychange', function() { if(!cssPulse) pulseElement(); });
 
 setTimeout(pulseElement, 200);
 </script>
