@@ -444,8 +444,8 @@ static size_t prepare_header(char *buffer, const char *param, u8 is_binary)
 		if(_IS(ext, ".htm") || _IS(ext, ".html") || _IS(ext, ".shtm"))
 			{_concat2(&mimetype, "text/", "html;charset=UTF-8"); set_base_path = true; cached = false;}
 		else
-		if(_IS(ext + 1, ".js"))
-			{_concat2(&mimetype, "text/", "javascript"); cached = !strstr(param, "temp.js") || !strstr(param, "gamelist.js");}
+		if(_IS(ext, ".js"))
+			{_concat2(&mimetype, "text/", "javascript"); cached = !strstr(param, "temp.js") && !strstr(param, "gamelist.js");}
 		else
 		if(_IS(ext, ".css"))
 			_concat2(&mimetype, "text/", "css");
