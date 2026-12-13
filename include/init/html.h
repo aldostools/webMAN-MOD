@@ -433,7 +433,7 @@ static size_t prepare_header(char *buffer, const char *param, u8 is_binary)
 	// get mime type
 	if(is_binary == BINARY_FILE)
 	{
-		const char *ext = get_ext(param);
+		const char *ext = get_ext(param); bool cached = true;
 
 		if(_IS(ext, ".png"))
 			_concat2(&mimetype, "image/", "png");
@@ -442,16 +442,16 @@ static size_t prepare_header(char *buffer, const char *param, u8 is_binary)
 			_concat2(&mimetype, "image/", "jpeg");
 		else
 		if(_IS(ext, ".htm") || _IS(ext, ".html") || _IS(ext, ".shtm"))
-			{_concat2(&mimetype, "text/", "html;charset=UTF-8"); set_base_path = true;}
+			{_concat2(&mimetype, "text/", "html;charset=UTF-8"); set_base_path = true; cached = false;}
 		else
 		if(_IS(ext + 1, ".js"))
-			_concat2(&mimetype, "text/", "javascript");
+			{_concat2(&mimetype, "text/", "javascript"); cached = !strstr(param, "temp.js") || !strstr(param, "gamelist.js");}
 		else
 		if(_IS(ext, ".css"))
 			_concat2(&mimetype, "text/", "css");
 		else
-		if(_IS(ext, ".txt") || _IS(ext, ".log") || _IS(ext, ".ini") || _IS(ext, ".cfg") || IS(ext, ".HIP") || IS(ext, ".HIS") || IS(ext, ".HIP") || IS(ext, ".CNF"))
-			_concat2(&mimetype, "text/", "plain;charset=UTF-8");
+		if(_IS(ext, ".txt") || _IS(ext, ".bat") || _IS(ext, ".log") || _IS(ext, ".ini") || _IS(ext, ".cfg") || IS(ext, ".HIP") || IS(ext, ".HIS") || IS(ext, ".HIP") || IS(ext, ".CNF"))
+			{_concat2(&mimetype, "text/", "plain;charset=UTF-8"); cached = false;}
 		else
 		if(_IS(ext, ".svg"))
 			_concat2(&mimetype, "image/", "svg+xml");
@@ -533,7 +533,10 @@ static size_t prepare_header(char *buffer, const char *param, u8 is_binary)
 			_concat2(&mimetype, "application/", "x-shockwave-flash");
 		#endif
 		else
-			_concat2(&mimetype, "application/", "octet-stream");
+			{_concat2(&mimetype, "application/", "octet-stream"); cached = false;}
+
+		if(cached)
+			_concat(&mimetype, "\r\nCache-Control: max-age=86400");
 	}
 	else
 		{_concat2(&mimetype, "text/", "html;charset=UTF-8"); set_base_path = true;}

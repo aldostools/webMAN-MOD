@@ -154,5 +154,6 @@ STR_NOTFOUND		[Not found!]
 COVERS_PATH			[http://gh-proxy.com/raw.githubusercontent.com/aldostools/resources/main/COV/%s.JPG]
 IP_ADDRESS			[127.0.0.1]
 SEARCH_URL			[http://google.com/search?q=]
+DATE_URL			[http://ps3.aldostools.org/date.php]
 STR_CUSTOMXML		[XML]
 

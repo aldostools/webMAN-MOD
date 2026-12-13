@@ -109,6 +109,8 @@ static void clear_codelist(void);
 #endif
 static void uninstall(char *param)
 {
+	show_msg(param);
+
 	if(get_explore_interface()) exec_xmb_command("close_all_list");
 
 	if(file_size("/dev_hdd0/boot_plugins.txt")             < 45) cellFsUnlink("/dev_hdd0/boot_plugins.txt");
