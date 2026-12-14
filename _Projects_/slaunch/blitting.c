@@ -24,10 +24,322 @@ int32_t LINE_HEIGHT = 0;
 
 static uint32_t (*fn_offset)(uint32_t x, uint32_t y) = NULL;
 
+/***********************************************************************
+* overscan compensation (SD only)
+*
+* A CRT hides a chunk of the frame behind the bezel, and the PS3 offers no picture-size
+* control of its own - so the UI is drawn into an inset region of the framebuffer and the
+* border is left black. The trim is per axis and comes off EACH edge of that axis, since
+* CRTs rarely overscan the two axes by the same amount - 0 on an axis leaves it full.
+*
+* Everything the plugin puts on screen goes through one of two mappings: the area-average
+* blit uses DST_X/DST_Y directly, and everything drawn straight to the framebuffer
+* (set_textbox, set_frame, set_backdrop, dump_bg, dim_bg) goes through OFFSET(). Both are
+* inset by the same amount below, so the whole UI shrinks together.
+*
+* Set both to 0 for the stock full-frame mapping. That case is exactly the old behaviour,
+* not an approximation of it - see the note on offset_480p().
+***********************************************************************/
+#define OVERSCAN_PCT_X  5               // trimmed off the left AND the right
+#define OVERSCAN_PCT_Y  0               // trimmed off the top AND the bottom
+
+#define OVERSCAN_ANY    ((OVERSCAN_PCT_X > 0) || (OVERSCAN_PCT_Y > 0))
+
+#define SD_FULL_W       720             // SD framebuffer, visible area
+#define SD_FULL_H       480
+
+#define OVERSCAN_X      ((SD_FULL_W * OVERSCAN_PCT_X) / 100)
+#define OVERSCAN_Y      ((SD_FULL_H * OVERSCAN_PCT_Y) / 100)
+#define DST_W           (SD_FULL_W - (OVERSCAN_X * 2))
+#define DST_H           (SD_FULL_H - (OVERSCAN_Y * 2))
+
+static uint8_t overscan_on = 0;         // set at init when the 480 mapping is selected
+
 static uint32_t offset_1080(uint32_t x, uint32_t y) {return OFFSET_1080(x, y);}
 static uint32_t offset_720p(uint32_t x, uint32_t y) {return OFFSET_720p(x, y);}
 static uint32_t offset_576p(uint32_t x, uint32_t y) {return OFFSET_576p(x, y);}
-static uint32_t offset_480p(uint32_t x, uint32_t y) {return OFFSET_480p(x, y);}
+
+// Squeezes the canvas coords into the inset region, then hands OFFSET_480p the canvas
+// coordinate that lands exactly on that framebuffer pixel - so the header macro stays the
+// single source of truth for the geometry rather than being reimplemented here. The
+// second conversion rounds up because it is the exact inverse of the macro's rounding
+// down, which is why a 0 trim reduces this to OFFSET_480p(x, y) unchanged.
+static uint32_t offset_480p(uint32_t x, uint32_t y)
+{
+	uint32_t dx = OVERSCAN_X + ((x * DST_W) / CANVAS_W);
+	uint32_t dy = OVERSCAN_Y + ((y * DST_H) / CANVAS_H);
+
+	return OFFSET_480p(((dx * CANVAS_W) + (SD_FULL_W - 1)) / SD_FULL_W,
+	                   ((dy * CANVAS_H) + (SD_FULL_H - 1)) / SD_FULL_H);
+}
+
+// The UI is drawn on a 1920x1080 canvas but the SD framebuffer is 720x480, so every
+// output pixel covers 2-3 canvas columns and 2-3 canvas rows. The stock blit keeps
+// whichever canvas pixel was written last and discards the rest - about 83% of the
+// image - which is what makes covers blocky and text ragged. With this set to 1 the
+// canvas->framebuffer blits area-average the whole block instead. Set to 0 for stock.
+#define SD_AREA_AVERAGE     1
+
+// Interlaced anti-flicker. 480i draws odd and even lines 1/60s apart, so detail confined
+// to a single output line strobes at 30Hz. This applies a vertical 1-2-1 low-pass over
+// the destination rows once the blit has finished - the standard vertical filter for
+// interlaced output, and symmetric, so it adds no directional ghosting.
+//
+// (a + 2b + c) / 4 is exactly AVG2(b, AVG2(a, c)), i.e. two packed halving adds per
+// pixel - no divides, no channel unpacking. Set to 0 to build without it.
+#define SD_ANTIFLICKER      1
+
+static uint8_t sd_filter = 0;   // enabled at init when the output is SD
+
+#define SD_PITCH_PX   768               // SD framebuffer pitch in pixels (3072 bytes)
+
+// canvas -> framebuffer pixel coords, and back. These carry the same inset as
+// offset_480p() above, so the blitted and the directly-drawn parts of the UI stay
+// aligned. At a 0 trim they reduce to (x*3)>>3 and (y<<2)/9 exactly.
+#define DST_X(x)      (OVERSCAN_X + (((x) * DST_W) / CANVAS_W))
+#define DST_Y(y)      (OVERSCAN_Y + (((y) * DST_H) / CANVAS_H))
+#define SRC_X0(dx)    (((((dx) - OVERSCAN_X) * CANVAS_W) + (DST_W - 1)) / DST_W)
+#define SRC_Y0(dy)    (((((dy) - OVERSCAN_Y) * CANVAS_H) + (DST_H - 1)) / DST_H)
+
+// per-channel average of two packed pixels, without carrying between byte lanes
+#define AVG2_32(a, b)  ( ((((uint32_t)(a)) >> 1) & 0x7F7F7F7FU) + \
+                         ((((uint32_t)(b)) >> 1) & 0x7F7F7F7FU) )
+
+// 65536/n, rounded up. Replaces the four integer divides per output pixel with a
+// multiply and a shift - verified to match integer division exactly for every block
+// size and channel sum this can produce.
+// 65536/n, rounded up, for every block size the mapping can produce. A block is at most
+// ceil(1920/DST_W) x ceil(1080/DST_H) pixels, so trimming more overscan makes them
+// bigger - the table runs to 31, headroom well past any sane trim on either axis.
+// Every entry is verified to match integer division exactly for all reachable sums.
+static const uint32_t sd_recip[32] = {0,
+	65536, 32768, 21846, 16384, 13108, 10923,  9363,  8192,
+	 7282,  6554,  5958,  5462,  5042,  4682,  4370,  4096,
+	 3856,  3641,  3450,  3277,  3121,  2979,  2850,  2731,
+	 2622,  2521,  2428,  2341,  2260,  2185,  2115};
+
+// Source columns feeding each destination column, rebuilt at the top of every blit.
+// BSS only - costs nothing in the sprx.
+static uint16_t sd_col_off[SD_PITCH_PX];
+static uint8_t  sd_col_n[SD_PITCH_PX];
+
+// Area-averaged canvas->framebuffer blit. src[0] corresponds to canvas pixel (cx, cy);
+// src_stride is in pixels. Iterates destination pixels and averages every source pixel
+// that maps onto each one.
+static uint32_t mix_color(uint32_t bg, uint32_t fg);   // defined further down
+
+// blend != 0 composites each source pixel over 18% grey first (matching the stock
+// PNG path in set_texture) so images with an alpha channel can be averaged too.
+#if SD_ANTIFLICKER
+static uint32_t af_prev[SD_PITCH_PX];   // one original output row of scratch
+
+// vertical 1-2-1 over destination rows dy0..dy1, columns dx0..dx1
+static void antiflicker(uint32_t dx0, uint32_t dx1, uint32_t dy0, uint32_t dy1)
+{
+	if((dx1 <= dx0) || ((dy1 - dy0) < 3)) return;
+	if((dx1 - dx0) > SD_PITCH_PX) dx1 = dx0 + SD_PITCH_PX;
+
+	uint32_t w = dx1 - dx0;
+
+	// keep the untouched copy of the row above, since we filter in place
+	uint32_t *row = (uint32_t*)(BASE_offset + ((dy0 * SD_PITCH_PX + dx0) << 2));
+	for(uint32_t k = 0; k < w; k++) af_prev[k] = row[k];
+
+	for(uint32_t dy = dy0 + 1; dy < (dy1 - 1); dy++)
+	{
+		uint32_t *r  = (uint32_t*)(BASE_offset + (( dy      * SD_PITCH_PX + dx0) << 2));
+		uint32_t *nx = (uint32_t*)(BASE_offset + (((dy + 1) * SD_PITCH_PX + dx0) << 2));
+
+		for(uint32_t k = 0; k < w; k++)
+		{
+			uint32_t o = r[k];                              // row below is still unfiltered
+			r[k] = AVG2_32(o, AVG2_32(af_prev[k], nx[k]));
+			af_prev[k] = o;
+		}
+	}
+}
+#endif
+
+static void blit_area_avg(uint32_t *src, uint32_t src_stride,
+                          uint32_t cx, uint32_t cy, uint32_t cw, uint32_t ch,
+                          uint8_t blend)
+{
+	if(!src) return;
+
+	uint32_t dx0 = DST_X(cx), dx1 = DST_X(cx + cw);
+	uint32_t dy0 = DST_Y(cy), dy1 = DST_Y(cy + ch);
+
+	if((dx1 - dx0) > SD_PITCH_PX) dx1 = dx0 + SD_PITCH_PX;	// can't happen, but the tables are fixed
+
+	// Which source columns feed each destination column depends only on dx, not on dy, so
+	// work it out once per blit instead of re-deriving it (two divides, two clamps) for
+	// every one of the ~345,000 output pixels a full-screen blit produces.
+	uint32_t ncol = 0;
+	for(uint32_t dx = dx0; dx < dx1; dx++, ncol++)
+	{
+		uint32_t sx0 = SRC_X0(dx), sx1 = SRC_X0(dx + 1);
+		if(sx0 < cx) sx0 = cx;
+		if(sx1 > (cx + cw)) sx1 = cx + cw;
+
+		sd_col_off[ncol] = (uint16_t)((sx1 > sx0) ? (sx0 - cx) : 0);	// offset into the source row
+		sd_col_n[ncol]   = (uint8_t) ((sx1 > sx0) ? (sx1 - sx0) : 0);	// 0 = nothing maps here
+	}
+
+	for(uint32_t dy = dy0; dy < dy1; dy++)
+	{
+		uint32_t sy0 = SRC_Y0(dy), sy1 = SRC_Y0(dy + 1);
+		if(sy0 < cy) sy0 = cy;
+		if(sy1 > (cy + ch)) sy1 = cy + ch;
+		if(sy1 <= sy0) continue;
+
+		// block height is fixed for the whole destination row, and so is the address of
+		// its first source row - hoisting both keeps a multiply out of the inner loops
+		uint32_t nrows = sy1 - sy0;
+		uint32_t *srow = src + (sy0 - cy) * src_stride;
+
+		uint32_t *dst = (uint32_t*)(BASE_offset + ((dy * SD_PITCH_PX + dx0) << 2));
+
+		for(uint32_t c = 0; c < ncol; c++, dst++)
+		{
+			uint32_t ncols = sd_col_n[c];
+			if(!ncols) continue;
+
+			// A block is at most 3x3 = 9 pixels, so a channel sum can't exceed 9*255 =
+			// 2295 and two channels fit side by side in one 32-bit word without carrying
+			// between the 16-bit lanes. Two accumulators instead of four halves the work
+			// in the innermost loop.
+			uint32_t ag = 0, rb = 0;
+			uint32_t *row = srow + sd_col_off[c];
+
+			// blend is loop-invariant - test it once per output pixel, not per source pixel
+			if(blend)
+			{
+				for(uint32_t k = 0; k < nrows; k++, row += src_stride)
+					for(uint32_t sx = 0; sx < ncols; sx++)
+					{
+						uint32_t p = mix_color(0x80303030, row[sx]);
+						ag += (p >> 8) & 0x00FF00FF;   // 00AA00GG
+						rb +=  p       & 0x00FF00FF;   // 00RR00BB
+					}
+			}
+			else
+			{
+				for(uint32_t k = 0; k < nrows; k++, row += src_stride)
+					for(uint32_t sx = 0; sx < ncols; sx++)
+					{
+						uint32_t p = row[sx];
+						ag += (p >> 8) & 0x00FF00FF;
+						rb +=  p       & 0x00FF00FF;
+					}
+			}
+
+			uint32_t rc = sd_recip[nrows * ncols];
+
+			*dst = ((((ag >> 16)    * rc) >> 16) << 24) |
+			       ((((rb >> 16)    * rc) >> 16) << 16) |
+			       ((((ag & 0xFFFF) * rc) >> 16) <<  8) |
+			        (((rb & 0xFFFF) * rc) >> 16);
+		}
+	}
+
+#if SD_ANTIFLICKER
+	antiflicker(dx0, dx1, dy0, dy1);
+#endif
+}
+
+/***********************************************************************
+* screen capture
+*
+* sLaunch pokes its UI straight into the live XMB framebuffer, so whatever is on the TV
+* is already sitting in memory - a screenshot is just dumping it to a file. Saved as a
+* 24-bit BMP because that needs no encoder and every image viewer opens it.
+*
+* The framebuffer geometry is derived from the active offset function rather than
+* hardcoded, so this works at whatever resolution the console is running: OFFSET() maps
+* canvas coords to framebuffer addresses, so the address deltas give away the width,
+* the pitch and the height without needing to know which mapping is in use.
+***********************************************************************/
+static uint8_t bmp_row[1920 * 3];	// one output row, widest case
+
+// Declared here rather than in blitting.h so this stays self-contained; slaunch.c carries
+// its own declaration. (Move it to the header if you prefer - then drop both of these,
+// since two declarations in one translation unit trip -Wredundant-decls.)
+int32_t save_screenshot(const char *path);
+
+static void put_le32(uint8_t *p, uint32_t v)
+{
+	p[0] = v & 0xff; p[1] = (v >> 8) & 0xff; p[2] = (v >> 16) & 0xff; p[3] = (v >> 24) & 0xff;
+}
+
+static void put_le16(uint8_t *p, uint16_t v)
+{
+	p[0] = v & 0xff; p[1] = (v >> 8) & 0xff;
+}
+
+int32_t save_screenshot(const char *path)
+{
+	if(!path || !BASE_offset || !fn_offset) return FAILED;
+
+	uint32_t base = OFFSET(0, 0);
+
+	// pitch: the first canvas row that lands on a different framebuffer row
+	uint32_t pitch_b = 0;
+	for(uint32_t y = 1; y < CANVAS_H; y++)
+	{
+		uint32_t o = OFFSET(0, y);
+		if(o != base) {pitch_b = o - base; break;}
+	}
+	if(!pitch_b) return FAILED;
+
+	uint32_t w = ((OFFSET(CANVAS_W - 1, 0) - base) >> 2) + 1;
+	uint32_t h = ((OFFSET(0, CANVAS_H - 1) - base) / pitch_b) + 1;
+
+	if(!w || !h || (w > 1920) || (h > 1200)) return FAILED;
+
+	uint32_t row_b = w * 3;
+	while(row_b & 3) row_b++;			// BMP rows are padded to 4 bytes
+
+	uint8_t hdr[54];
+	memset(hdr, 0, sizeof(hdr));
+
+	hdr[0] = 'B'; hdr[1] = 'M';
+	put_le32(hdr +  2, 54 + (row_b * h));	// file size
+	put_le32(hdr + 10, 54);					// pixel data offset
+	put_le32(hdr + 14, 40);					// header size
+	put_le32(hdr + 18, w);
+	put_le32(hdr + 22, h);					// positive = bottom-up
+	put_le16(hdr + 26, 1);					// planes
+	put_le16(hdr + 28, 24);					// bits per pixel
+	put_le32(hdr + 34, row_b * h);			// image size
+
+	int32_t fd;
+	if(cellFsOpen(path, CELL_FS_O_CREAT | CELL_FS_O_WRONLY | CELL_FS_O_TRUNC, &fd, NULL, 0) != CELL_FS_SUCCEEDED)
+		return FAILED;
+
+	uint64_t written;
+	cellFsWrite(fd, hdr, sizeof(hdr), &written);
+
+	// bottom-up: last framebuffer row first
+	for(int32_t y = (int32_t)h - 1; y >= 0; y--)
+	{
+		uint32_t *src = (uint32_t*)(base + ((uint32_t)y * pitch_b));
+		uint8_t  *dst = bmp_row;
+
+		for(uint32_t x = 0; x < w; x++)
+		{
+			uint32_t p = src[x];			// 0xAARRGGBB
+			*dst++ =  p        & 0xff;		// B
+			*dst++ = (p >>  8) & 0xff;		// G
+			*dst++ = (p >> 16) & 0xff;		// R
+		}
+		while((uint32_t)(dst - bmp_row) < row_b) *dst++ = 0;
+
+		cellFsWrite(fd, bmp_row, row_b, &written);
+	}
+
+	cellFsClose(fd);
+	return CELL_FS_SUCCEEDED;
+}
 
 /***********************************************************************
 * get font object
@@ -63,6 +375,22 @@ static int32_t get_font_object(void)
 }
 
 /***********************************************************************
+* glyph cache slot
+*
+* Every cached glyph gets a fixed-size slot in ctx.font_cache, and that slot is what caps
+* the maximum font size - the stock 0x400 meant 32x32 and no larger, which is why
+* set_font() clamped there.
+*
+* The allocation is deliberately left the same size. A bigger slot simply means fewer
+* glyphs cached, which costs nothing here: set_font() flushes the cache on every call
+* anyway, so only the distinct characters of one string are ever live at once.
+***********************************************************************/
+#define GLYPH_W       64
+#define GLYPH_H       72
+#define GLYPH_SLOT    (GLYPH_W * GLYPH_H)
+#define GLYPH_COUNT   ((FONT_CACHE_MAX * 32 * 32) / GLYPH_SLOT)
+
+/***********************************************************************
 * set font with default settings
 ***********************************************************************/
 static void set_font_default(void)
@@ -78,14 +406,14 @@ static void set_font_default(void)
 	FontGetHorizontalLayout(&ctx.font, &bitmap->horizontal_layout);
 	LINE_HEIGHT = bitmap->horizontal_layout.lineHeight;
 
-	bitmap->max	= FONT_CACHE_MAX;
+	bitmap->max	= GLYPH_COUNT;
 	bitmap->count  = 0;
 	bitmap->font_w = FONT_W;
 	bitmap->font_h = FONT_H;
 	bitmap->weight = FONT_WEIGHT;
 
-	for(i = 0; i < FONT_CACHE_MAX; i++)
-		bitmap->glyph[i].image = (uint8_t *)ctx.font_cache + (i * 0x400);
+	for(i = 0; i < GLYPH_COUNT; i++)
+		bitmap->glyph[i].image = (uint8_t *)ctx.font_cache + (i * GLYPH_SLOT);
 }
 
 static int get_theme_font(int user_id)
@@ -258,8 +586,22 @@ static void render_glyph(int32_t idx, uint32_t code)
 	bitmap->count++;
 
 	ibw = transinfo.imageWidthByte;
-	bitmap->glyph[idx].w = transinfo.imageWidth;	  // width of char image
-	bitmap->glyph[idx].h = transinfo.imageHeight;	 // height of char image
+
+	// Every cache entry gets a fixed GLYPH_SLOT-byte slot and the copy below has no bounds
+	// check. set_font clamps the *requested* size, but the rasteriser can hand back an
+	// image larger than was asked for (weight/hinting), which is how a 30x26 font ends up
+	// writing past its slot and into the next one - or past the end of the cache entirely
+	// on the last entry. Clamp so an oversized glyph clips instead of corrupting the heap.
+	{
+		uint32_t gw = (uint32_t)transinfo.imageWidth;
+		uint32_t gh = (uint32_t)transinfo.imageHeight;
+
+		if(gw > GLYPH_W) gw = GLYPH_W;
+		if(gw && (gh > (GLYPH_SLOT / gw))) gh = GLYPH_SLOT / gw;
+
+		bitmap->glyph[idx].w = gw;	  // width of char image
+		bitmap->glyph[idx].h = gh;	 // height of char image
+	}
 
 	// copy glyph bitmap into cache
 	for(k1 = k = 0; k < bitmap->glyph[idx].h; k++)
@@ -288,7 +630,11 @@ static Glyph *get_glyph(uint32_t code)
 	}
 
 	// if glyph not into cache
-	new = bitmap->count + 1;
+	// render_glyph() writes slot `new` and then does the count++ itself, so `new` has to
+	// be the current count. The original used count+1, which left slot 0 permanently
+	// unused and put every freshly rendered glyph one past the end of the search range
+	// above - so an immediately repeated character was always re-rendered.
+	new = bitmap->count;
 
 	if(new >= bitmap->max)	   // if cache full
 	  bitmap->count = new = 0;   // reset
@@ -434,10 +780,23 @@ void init_graphic()
 	// get current display values
 	BASE_offset = (*(uint32_t*)0x60201104) + BASE;	  // start offset of current framebuffer
 
+	uint8_t is_480 = 0;
+
 	if(disp_h == 1080)	fn_offset = offset_1080; else
 	if(disp_h == 720)	fn_offset = offset_720p; else
 	if(disp_h == 576)	fn_offset = offset_576p; else
-						fn_offset = offset_480p;
+						{fn_offset = offset_480p; is_480 = 1;}
+
+	overscan_on = is_480;	// the inset only applies to the 480 mapping
+
+#if SD_AREA_AVERAGE
+	// Tied to the 480 mapping specifically: DST_X/DST_Y up top describe 1920x1080 ->
+	// 720x480 (inset by the overscan trim), so switching the averaged path on for 576
+	// would blit with the wrong vertical mapping. 576 keeps the stock decimating blit.
+	sd_filter = is_480;
+#else
+	(void)is_480;
+#endif
 
 	flip_frame();
 
@@ -597,12 +956,58 @@ static inline uint64_t mix_color64(uint64_t bg, uint64_t fg)
 *  *  *   720 0x0C00 (3072) / 4 =  768
 */
 
+#if OVERSCAN_ANY
+/***********************************************************************
+* blank the overscan border
+*
+* The inset leaves a frame of framebuffer the UI never writes to, which would otherwise
+* still be showing whatever the XMB had there. Only ~66k pixels at 5%, so it costs
+* nothing next to the full-screen blit that follows it.
+***********************************************************************/
+static void clear_overscan_border(void)
+{
+	if(!overscan_on || !BASE_offset) return;
+
+	uint32_t *fb = (uint32_t*)BASE_offset;
+	uint32_t x, y;
+
+	// Each band is behind its own #if. A zero trim on an axis would otherwise leave a
+	// loop bound comparing an unsigned value against 0, which -Wtype-limits flags - and
+	// the loop would never run anyway, so there is nothing to compile.
+#if (OVERSCAN_PCT_Y > 0)
+	for(y = 0; y < (uint32_t)OVERSCAN_Y; y++)		// top and bottom bands, full width
+	{
+		uint32_t *top = fb + (y * SD_PITCH_PX);
+		uint32_t *bot = fb + ((SD_FULL_H - 1 - y) * SD_PITCH_PX);
+
+		for(x = 0; x < SD_FULL_W; x++) {top[x] = 0xFF000000; bot[x] = 0xFF000000;}
+	}
+#endif
+
+#if (OVERSCAN_PCT_X > 0)
+	for(y = (uint32_t)OVERSCAN_Y; y < (uint32_t)(SD_FULL_H - OVERSCAN_Y); y++)	// side bars
+	{
+		uint32_t *row = fb + (y * SD_PITCH_PX);
+
+		for(x = 0; x < (uint32_t)OVERSCAN_X; x++) row[x] = 0xFF000000;
+		for(x = (SD_FULL_W - OVERSCAN_X); x < SD_FULL_W; x++) row[x] = 0xFF000000;
+	}
+#endif
+}
+#endif
+
 /***********************************************************************
 * flip finished frame into paused ps3-framebuffer
 ***********************************************************************/
 void flip_frame(void)
 {
 	if(!ctx.canvas) return;
+
+#if OVERSCAN_ANY
+	clear_overscan_border();
+#endif
+
+	if(sd_filter) {blit_area_avg((uint32_t*)ctx.canvas, CANVAS_W, 0, 0, CANVAS_W, CANVAS_H, 0); return;}
 
 	uint64_t *canvas = (uint64_t *)ctx.canvas;
 	uint32_t i, k, m, CANVAS_WW = CANVAS_W/2;
@@ -616,6 +1021,8 @@ void set_texture_direct(uint32_t *texture, uint32_t x, uint32_t y, uint32_t widt
 {
 	if(!texture) return;
 
+	if(sd_filter) {blit_area_avg(texture, width, x, y, width, height, 0); return;}
+
 	uint32_t i, k, m, _width = width>>1, ww = width + x;
 	uint64_t *canvas = (uint64_t*)texture;
 	for(i = 0; i < height; i++, y++)
@@ -626,6 +1033,16 @@ void set_texture_direct(uint32_t *texture, uint32_t x, uint32_t y, uint32_t widt
 void set_texture(uint8_t idx, uint32_t x, uint32_t y)
 {
 	if(!ctx.img[idx].addr) return;
+
+	// covers and icons are the biggest thing on screen - average them down rather
+	// than decimate. ctx.img[idx].b marks an alpha channel, which gets composited
+	// over the same 18% grey the stock path uses before averaging.
+	if(sd_filter)
+	{
+		blit_area_avg((uint32_t*)ctx.img[idx].addr, ctx.img[idx].w,
+		              x, y, ctx.img[idx].w, ctx.img[idx].h, ctx.img[idx].b);
+		return;
+	}
 
 	if (!(ctx.img[idx].w&3) && !ctx.img[idx].b) { // Use VMX SIMD
 		uint32_t i, k, kk, m, _width = ctx.img[idx].w>>2;
@@ -708,6 +1125,11 @@ void set_backdrop(uint8_t idx, uint8_t restore)
 void set_textbox(uint64_t color, uint32_t x, uint32_t y, uint32_t width, uint32_t height)
 {
 	uint32_t i, k, _width = width + x;
+
+	// 1080 -> 480 is 2.25:1, so a 1px canvas rule covers a single output line and
+	// therefore a single field. Widen thin horizontal rules to span two output lines.
+	if(sd_filter && (height > 0) && (height < 5) && (width > 32)) height = 5;
+
 	for(i = 0; i < height; i++, y++)
 		for(k = (x&0xffe); k < _width; k += 2)
 			*(uint64_t*)(OFFSET(k, y)) = color;
@@ -733,9 +1155,9 @@ void set_frame(uint8_t idx, uint64_t color)
 ***********************************************************************/
 void set_font(float_t font_w, float_t font_h, float_t weight, int32_t distance)
 {
-	// max size is 32 * 32 pixels
-	if(font_w > 32.f) font_w = 32.f;
-	if(font_h > 32.f) font_h = 32.f;
+	// capped by the glyph cache slot size, not by anything in the font itself
+	if(font_w > (float_t)GLYPH_W) font_w = (float_t)GLYPH_W;
+	if(font_h > (float_t)GLYPH_H) font_h = (float_t)GLYPH_H;
 
 	// set font
 	FontSetScalePixel(&ctx.font, font_w, font_h);
@@ -770,7 +1192,17 @@ int32_t print_text(uint32_t *texture, uint32_t text_width, uint32_t x, uint32_t 
 	uint8_t *utf8 = (uint8_t*)str; if(!str) return x;
 	uint32_t pixel, color = (disp_w == 1920 ? 0 : 0xff333333);
 
-	memset(&glyph, 0, sizeof(Glyph));
+	// print_text() has no idea how tall the buffer it was handed is, so it bounds writes
+	// against CANVAS_H. ctx.menu is only INFOBAR_H rows - without this, a large font
+	// placed low in the info bar writes straight past the end of the strip and into the
+	// glyph cache that follows it on the heap. The -1 leaves room for the drop shadow,
+	// which goes one row below the glyph pixel.
+	uint32_t max_y = (texture == (uint32_t*)ctx.menu) ? (INFOBAR_H - 1) : CANVAS_H;
+
+	// was: memset(&glyph, 0, sizeof(Glyph)) - that clears sizeof(Glyph) bytes starting at
+	// the address of the *pointer*, i.e. it writes ~60 bytes over whatever else lives in
+	// this stack frame. glyph is assigned from get_glyph() before every use anyway.
+	glyph = NULL;
 
 	// center text (only 1 line)
 	if(x == CENTER_TEXT)
@@ -785,7 +1217,9 @@ int32_t print_text(uint32_t *texture, uint32_t text_width, uint32_t x, uint32_t 
 			len += glyph->metrics.Horizontal.advance + bitmap->distance;
 		}
 
-		o_x = t_x = (CANVAS_W - len - bitmap->distance) / 2;
+		// a string wider than the canvas would underflow this and land off-screen
+		o_x = t_x = ((len + bitmap->distance) < CANVAS_W)
+		          ? ((CANVAS_W - len - bitmap->distance) / 2) : 0;
 		utf8 = (uint8_t*)str;
 	}
 
@@ -813,7 +1247,7 @@ int32_t print_text(uint32_t *texture, uint32_t text_width, uint32_t x, uint32_t 
 
 			// draw bitmap
 			for(i = 0; i < glyph->h; i++)
-			  if(t_y + i < CANVAS_H)
+			  if(t_y + i < max_y)
 				  for(m = (t_y + i) * text_width, k = 0; k < glyph->w; k++)
 					if((glyph->image[i * glyph->w + k]) && (t_x + k < text_width))
 					{

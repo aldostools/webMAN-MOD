@@ -5,11 +5,51 @@
 static int32_t png_w = 0, png_h = 0;
 
 static int32_t create_decoder(png_dec_info *dec_ctx);
+static int32_t open_decoder(void);
 static int32_t open_png(png_dec_info *dec_ctx, const char *file_path);
 static int32_t set_dec_param(png_dec_info	*dec_ctx);
 static int32_t decode_png_stream(png_dec_info	*dec_ctx, void *buf);
 static void* cb_malloc(uint32_t size, void *cb_malloc_arg);
 static int32_t cb_free(void *ptr, void *cb_free_arg);
+
+// Declared here rather than in png_dec.h so this file stays self-contained; slaunch.c
+// carries its own declaration. (If you'd rather put it in include/png_dec.h, drop this
+// line and slaunch.c's - two declarations in one translation unit trip -Wredundant-decls.)
+void png_dec_finalize(void);
+
+/***********************************************************************
+* persistent decoder
+*
+* Create/Destroy is the session-level pair in this API; Open/Close is the per-file pair.
+* The stock code ran Create/Destroy around every image, so drawing a page of the grid set
+* the decoder up and tore it down ten times over (forty in the 10x4 grid).
+*
+* This is a smaller win than the same change in jpg_dec.c: PNG decoding here is PPU-only
+* (see spuThreadEnable below), so there is no SPU thread being started and stopped each
+* time - just the decoder object and its callback allocations. Worth having anyway, and
+* it is what the API expects.
+***********************************************************************/
+static png_dec_info png_dec;
+static uint8_t      png_dec_ready = 0;
+
+static int32_t open_decoder(void)
+{
+	if(png_dec_ready) return CELL_OK;
+
+	if(create_decoder(&png_dec) != CELL_OK) return -1;
+
+	png_dec_ready = 1;
+	return CELL_OK;
+}
+
+// called from stop_VSH_Menu(), alongside font_finalize()
+void png_dec_finalize(void)
+{
+	if(!png_dec_ready) return;
+
+	PngDecDestroy(png_dec.main_h);
+	png_dec_ready = 0;
+}
 
 /***********************************************************************
 * create png decoder
@@ -143,7 +183,6 @@ static int32_t cb_free(void *ptr, void *cb_free_arg)
 Buffer load_png(const char *file_path, void* buf_addr)
 {
 	Buffer tmp;
-	png_dec_info dec_ctx;          // decryption handles
 	tmp.addr = (uint32_t*)buf_addr;
 
 	tmp.b=1; // transparency
@@ -153,27 +192,24 @@ Buffer load_png(const char *file_path, void* buf_addr)
 
 	if(!file_path || *file_path != '/') return tmp;
 
-	// create png decoder
-	if(create_decoder(&dec_ctx)==CELL_OK)
+	// create the decoder on first use only - see the note above open_decoder()
+	if(open_decoder()==CELL_OK)
 	{
 		// open png stream
-		if(open_png(&dec_ctx, file_path)==CELL_OK)
+		if(open_png(&png_dec, file_path)==CELL_OK)
 		{
 			// set decode parameter
-			if(set_dec_param(&dec_ctx)==CELL_OK)
+			if(set_dec_param(&png_dec)==CELL_OK)
 			{
 				// decode png stream, into target buffer
-				decode_png_stream(&dec_ctx, buf_addr);
+				decode_png_stream(&png_dec, buf_addr);
 				tmp.w = png_w;
 				tmp.h = png_h;
 			}
 
 			// close png stream
-			PngDecClose(dec_ctx.main_h, dec_ctx.sub_h);
+			PngDecClose(png_dec.main_h, png_dec.sub_h);
 		}
-
-		// destroy png decoder
-		PngDecDestroy(dec_ctx.main_h);
 	}
 
 	return tmp;

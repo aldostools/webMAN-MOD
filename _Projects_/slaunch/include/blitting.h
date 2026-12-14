@@ -23,7 +23,7 @@
 #define INFOBAR_Y     900
 #define INFOBAR_H     96               // menu strip height in pixel
 
-#define ISHD(a)         (a == 1920)
+#define ISHD(a)         (a == 1080)
 
 #define SM_X			1440			// side menu X offset
 #define SM_Y			90				// side menu Y offset for text

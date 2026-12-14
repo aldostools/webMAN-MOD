@@ -35,6 +35,6 @@ all:
 #	$(MAKE_FSELF) $(PPU_PRX_TARGET) $(PPU_SPRX_TARGET)
 	cp -r $(ROOT_PATH)/data data
 	$(ROOT_PATH)/scetool -0 SELF -1 TRUE -s FALSE -2 0A -3 1070000052000001 -4 01000002 -5 APP -6 0003004000000000 -A 0001000000000000 -e $(PPU_PRX_TARGET) $(PPU_SPRX_TARGET)
-	rm -r data objs $(PPU_PRX_TARGET) *.sym
+	rm -f -r data objs $(PPU_PRX_TARGET) *.sym
 
 include $(CELL_MK_DIR)/sdk.target.mk
