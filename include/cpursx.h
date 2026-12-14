@@ -46,7 +46,7 @@ static void get_cobra_version(char *cfw_info)
 	else
 		sprintf(cobra_ver, "%X.%02X", cobra_version>>8, (cobra_version & 0xFF));
 
-	if(payload_ps3hen) {sprintf(cfw_info, "%s %s %.3s.%X", dex_mode ? "DEX" : "CEX", "PS3HEN", cobra_ver, cobra_version & 0xF); return;}
+	if(payload_ps3hen) {sprintf(cfw_info, "%s %s %.3s.%X%s", dex_mode ? "DEX" : "CEX", "PS3HEN", cobra_ver, cobra_version & 0xF, IS_HEN_LV1_AVAILABLE ? " + LV1" : ""); return;}
 
 	#if defined(DECR_SUPPORT)
 		sprintf(cfw_info, "%s %s %s", IS_DEH ? "DECR" : dex_mode ? "DEX" : "CEX", is_qcfw ? "qCFW" : is_mamba ? "Mamba" : "Cobra", cobra_ver);
@@ -794,7 +794,7 @@ static void show_wm_version(char *param)
 	if(payload_ps3hen)
 	{
 		sprintf(param,	"%s\n"
-						"%s %s", WM_APP_VERSION, cfw_info + 4, IS_HEN_LV1_AVAILABLE ? " + LV1" : STR_ENABLED);
+						"%s %s", WM_APP_VERSION, cfw_info + 4, STR_ENABLED);
 	}
 	else
 	{
