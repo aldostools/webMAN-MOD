@@ -2331,6 +2331,10 @@ SQUARE + START toggle fan mode</></P>
 				<P key="title"><>SaberFetch</></P>
 				<P key="info"><>1.9 MB</></P>
 			</T>
+			<T key="mgr027" include="inc">
+				<P key="title"><>PKG Manager</></P>
+				<P key="info"><>6.2 MB</></P>
+			</T>
 
 			<T key="mgr031" include="inc">
 				<P key="title"><>HomeTidy</></P>
@@ -2375,6 +2379,7 @@ SQUARE + START toggle fan mode</></P>
 			<Q class="type:x-xmb/folder-pixmap" key="mgr024" attr="mgr024" src="#mgr024_link"/><!-- FPKGi+ for PS3 -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr025" attr="mgr025" src="#mgr025_link"/><!-- Swarm by mohasi -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr026" attr="mgr026" src="#mgr026_link"/><!-- SaberFetch -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr027" attr="mgr027" src="#mgr027_link"/><!-- PKG Manager -->
 
 			<Q class="type:x-xmb/folder-pixmap" key="mgr031" attr="mgr031" src="#mgr031_link"/><!-- HomeTidy -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr032" attr="mgr032" src="#mgr032_link"/><!-- SaberPlugins -->
@@ -2722,6 +2727,21 @@ SQUARE + START toggle fan mode</></P>
 				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/SaberFetch.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
 				<P key="content_id"><>UP0001-DWNL00001_00-SABERFETCH00001</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- PKG Manager -->
+	<V id="mgr027_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PKGManager.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PKGManager.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-PKG228000_00-PKGMANAGERPS3001</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>
