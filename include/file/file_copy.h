@@ -367,7 +367,7 @@ static void force_copy(const char *file1, char *file2)
 static void mkdir_tree(const char *full_path);
 static void normalize_path(char *path, bool slash);
 
-static int recursive_folder_copy(const char *path1, char *path2)
+static int recursive_folder_copy(const char *path1, char *path2) // called initially from folder_copy()
 {
 	filepath_check(path2);
 

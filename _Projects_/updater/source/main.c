@@ -515,6 +515,16 @@ int main()
 	sysLv2FsUnlink(XMLHOST_DIR "/jquery-1.12.3.min.js");
 	sysLv2FsUnlink(APP_USRDIR  "/jquery-1.12.3.min.js");
 
+	// changed the copy of /dev_hdd0/game/SLSA00064 to /dev_hdd0/game/PKGLAUNCH/EMU
+	sysLv2FsUnlink("/dev_hdd0/game/salsa64/PARAM.SFO");
+	sysLv2FsUnlink("/dev_hdd0/game/salsa64/ICON0.PNG");
+	sysLv2FsUnlink("/dev_hdd0/game/salsa64/PIC1.PNG");
+	sysLv2FsUnlink("/dev_hdd0/game/salsa64/SND0.AT3");
+	sysLv2FsUnlink("/dev_hdd0/game/salsa64/USRDIR/EBOOT.BIN");
+
+	sysLv2FsRmdir("/dev_hdd0/game/salsa64/USRDIR");
+	sysLv2FsRmdir("/dev_hdd0/game/salsa64");
+
 	sysLv2FsUnlink(TMP_DIR "/psp_icon.png");
 
 	// update languages

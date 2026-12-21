@@ -2249,6 +2249,10 @@ SQUARE + START toggle fan mode</></P>
 				<P key="title"><>ManaGunZ</></P>
 				<P key="info"><>16.4 MB</></P>
 			</T>
+			<T key="mgr102" include="inc">
+				<P key="title"><>ManaGunZ MOD</></P>
+				<P key="info"><>170 MB</></P>
+			</T>
 			<T key="mgr003" include="inc">
 				<P key="title"><>RetroPlay 1</></P>
 				<P key="info"><>3.6 MB</></P>
@@ -2331,6 +2335,10 @@ SQUARE + START toggle fan mode</></P>
 				<P key="title"><>SaberFetch</></P>
 				<P key="info"><>1.9 MB</></P>
 			</T>
+			<T key="mgr027" include="inc">
+				<P key="title"><>PKGManager</></P>
+				<P key="info"><>6.5 MB</></P>
+			</T>
 
 			<T key="mgr031" include="inc">
 				<P key="title"><>HomeTidy</></P>
@@ -2348,11 +2356,16 @@ SQUARE + START toggle fan mode</></P>
 				<P key="title"><>PS3 PlayTime Tracker</></P>
 				<P key="info"><>0.3 MB</></P>
 			</T>
+			<T key="mgr035" include="inc">
+				<P key="title"><>DreamShelf</></P>
+				<P key="info"><>21.5 MB</></P>
+			</T>
 		</A>
 		<I>
 			<Q class="type:x-xmb/folder-pixmap" key="mgr000" attr="mgr000" src="#mgr000_link"/><!-- multiMAN -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr001" attr="mgr001" src="#mgr001_link"/><!-- IRISMAN -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr002" attr="mgr002" src="#mgr002_link"/><!-- ManaGunZ -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr102" attr="mgr102" src="#mgr102_link"/><!-- ManaGunZ MOD -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr003" attr="mgr003" src="#mgr003_link"/><!-- RetroPlay 1 -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr004" attr="mgr004" src="#mgr004_link"/><!-- SpookyFlow -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr005" attr="mgr005" src="#mgr005_link"/><!-- PS Dashboard -->
@@ -2375,11 +2388,13 @@ SQUARE + START toggle fan mode</></P>
 			<Q class="type:x-xmb/folder-pixmap" key="mgr024" attr="mgr024" src="#mgr024_link"/><!-- FPKGi+ for PS3 -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr025" attr="mgr025" src="#mgr025_link"/><!-- Swarm by mohasi -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr026" attr="mgr026" src="#mgr026_link"/><!-- SaberFetch -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr027" attr="mgr027" src="#mgr027_link"/><!-- SaberFetch -->
 
 			<Q class="type:x-xmb/folder-pixmap" key="mgr031" attr="mgr031" src="#mgr031_link"/><!-- HomeTidy -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr032" attr="mgr032" src="#mgr032_link"/><!-- SaberPlugins -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr033" attr="mgr033" src="#mgr033_link"/><!-- Boot Gallery -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr034" attr="mgr034" src="#mgr034_link"/><!-- PS3 PlayTime Tracker -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr035" attr="mgr035" src="#mgr035_link"/><!-- DreamShelf -->
 		</I>
 	</V>
 
@@ -2422,6 +2437,21 @@ SQUARE + START toggle fan mode</></P>
 				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ManaGunZ.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
 				<P key="content_id"><>EP0001-MANAGUNZ0_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- ManaGunZ MOD -->
+	<V id="mgr102_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ManaGunZ_Mod.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ManaGunZ_Mod.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>EP0001-MANAGUNZM_00-0000000000000000</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>
@@ -2728,6 +2758,21 @@ SQUARE + START toggle fan mode</></P>
 		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
 	</V>
 
+	<!-- PKGManager -->
+	<V id="mgr027_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PKGManager.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PKGManager.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-PKG228000_00-PKGMANAGERPS3001</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
 	<!-- HomeTidy -->
 	<V id="mgr031_link">
 		<A>
@@ -2782,6 +2827,21 @@ SQUARE + START toggle fan mode</></P>
 				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/PS3.PlayTimeTracker.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
 				<P key="content_id"><>UP0001-GOWITHME0_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- DreamShelf -->
+	<V id="mgr035_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/DreamShelf.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/DreamShelf.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-THMS00001_00-0000000000000000</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>
@@ -3234,6 +3294,10 @@ SQUARE + START toggle fan mode</></P>
 				<P key="title"><>PS3VecX by tbwcjw</></P>
 				<P key="info"><>1 MB - Vectrex emulator</></P>
 			</T>
+			<T key="emu024" include="inc">
+				<P key="title"><>PlayCube by Videogames SCZ</></P>
+				<P key="info"><>3.2 MB - Nintendo GameCube emulator</></P>
+			</T>
 		</A>
 		<I>
 			<Q class="type:x-xmb/folder-pixmap" key="emu000" attr="emu000" src="#emu000_link"/><!-- RetroArch CE -->
@@ -3241,6 +3305,7 @@ SQUARE + START toggle fan mode</></P>
 			<Q class="type:x-xmb/folder-pixmap" key="emu002" attr="emu002" src="#emu002_link"/><!-- PPPSSPP PS3 -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu020" attr="emu020" src="#emu020_link"/><!-- PSXONPS3 -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu021" attr="emu021" src="#emu021_link"/><!-- PCSX-Rearmed-PS3 -->
+x			<Q class="type:x-xmb/folder-pixmap" key="emu024" attr="emu024" src="#emu024_link"/><!-- PlayCube -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu003" attr="emu003" src="#emu003_link"/><!-- salsaDS -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu004" attr="emu004" src="#emu004_link"/><!-- salsa64 -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu005" attr="emu005" src="#emu005_link"/><!-- Cell64 -->
@@ -3617,6 +3682,21 @@ SQUARE + START toggle fan mode</></P>
 				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/RetroArch_CE/ps3vecX.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
 				<P key="content_id"><>UP0001-PS3VECX01_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+	
+	<!-- PlayCube -->
+	<V id="emu024_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/RetroArch_CE/PlayCube.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/RetroArch_CE/PlayCube.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-SCZG00001_00-0000000000000000</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>

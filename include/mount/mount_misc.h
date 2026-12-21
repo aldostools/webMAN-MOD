@@ -125,29 +125,32 @@
 	// mount ROMS game
 	// ------------------
 	#ifdef MOUNT_ROMS
-	#define N64_EMULATOR_DIR	"/dev_hdd0/game/SLSA00064"
-	#define N64_EMULATOR_ICO	"/dev_hdd0/game/SLSA00064/ICON0.PNG"
-	#define N64_EMULATOR_SFO	"/dev_hdd0/game/SLSA00064/PARAM.SFO"
-	#define N64_EMULATOR		"/dev_hdd0/game/SLSA00064/USRDIR/EBOOT.BIN"
-	#define TMP_EMULATOR_DIR	"/dev_hdd0/game/salsa64"
-	#define TMP_N64_EMULATOR	"/dev_hdd0/game/salsa64/USRDIR/EBOOT.BIN"
-	if(file_exists(N64_EMULATOR) && (strstr(_path, "/salsa64") || strstr(_path, "/ROMS/N64") || strcasestr(".z64.n64.v64", ext)))
+	#define N64_EMULATOR_DIR	"/dev_hdd0/game/SLSA00064/"
+
+	char *emu_path = NULL;
+	if((strcasestr(".z64.n64.v64", ext) || strstr(_path, "/salsa64") || strcasestr(_path, "/ROMS/N64")) && is_app_dir(N64_EMULATOR_DIR, ""))
 	{
-		// store rom path for PKGLAUNCH
-		save_file(N64_EMULATOR_DIR "/rom.txt", _path, SAVE_ALL);
+		emu_path = (char*)N64_EMULATOR_DIR;
+	}
 
-		cellFsMkdir(TMP_EMULATOR_DIR, DMODE);
-		cellFsMkdir(TMP_EMULATOR_DIR "/USRDIR", DMODE);
-		force_copy(N64_EMULATOR_ICO, strconcat(TMP_EMULATOR_DIR, "/ICON0.PNG"));
-		force_copy(N64_EMULATOR_SFO, strconcat(TMP_EMULATOR_DIR, "/PARAM.SFO"));
-		sysLv2FsLink(N64_EMULATOR, TMP_N64_EMULATOR);
+	if(emu_path)
+	{
+		// store rom path in rom.txt for auto-load
+		save_file(strconcat(emu_path, "rom.txt"), _path, SAVE_ALL);
 
-		set_app_home(TMP_EMULATOR_DIR);
-		copy_rom_media(_path, TMP_EMULATOR_DIR, 1);
+		// copy emulator folder
+		char tmp_path[40]; strcopy(tmp_path, PKGLAUNCH_EMU_DIR);
+		del(tmp_path, RECURSIVE_DELETE);
+		folder_copy(emu_path, tmp_path);
 
+		// set PKGLAUNCH/EMU as app_home application
+		set_app_home(tmp_path);
+		copy_rom_media(_path, tmp_path, 1);
+
+		// auto launch emulator
 		if(!(webman_config->app_home)) launch_app_home_icon(webman_config->autoplay);
 
-		mount_unk = EMU_ROMS; ret = isDir(TMP_EMULATOR_DIR);
+		mount_unk = EMU_ROMS; ret = isDir(tmp_path);
 
 		goto mounting_done;
 	}
