@@ -1,3 +1,4 @@
 bios.zip
 neogeo.zip
 saves
+covers

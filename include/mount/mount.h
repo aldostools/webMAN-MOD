@@ -308,7 +308,7 @@ static bool game_mount(char *buffer, char *html, char *param, char *tempstr, boo
 			{
 				// prevent auto focus before execute PKGLAUNCH
 				const char *ext = get_ext(source);
-				if(mount_ps3 && (!strstr(source, "/ROMS")) && strcasestr(ARCHIVE_EXTENSIONS, ext))
+				if(mount_ps3 && (!strcasestr(source, "/ROMS")) && strcasestr(ARCHIVE_EXTENSIONS, ext))
 					param[6] = '.';
 			}
 
@@ -386,9 +386,9 @@ static bool game_mount(char *buffer, char *html, char *param, char *tempstr, boo
 			{
 				char title_id[TITLEID_LEN], *d_name; *icon = *title_id = NULL;
 				u8  f0 = strstr(filename, ".ntfs[") ? NTFS : 0, is_dir = isDir(source),
-					f1 = strstr(_path, "PS2") ? id_PS2ISO :
-						 strstr(_path, "PSX") ? id_PSXISO :
-						 strstr(_path, "PSP") ? id_PSPISO : id_PS3ISO;
+					f1 = strcasestr(_path, "PS2") ? id_PS2ISO :
+						 strcasestr(_path, "PSX") ? id_PSXISO :
+						 strcasestr(_path, "PSP") ? id_PSPISO : id_PS3ISO;
 
 				check_cover_folders(full_path);
 
@@ -847,7 +847,7 @@ static bool game_mount(char *buffer, char *html, char *param, char *tempstr, boo
 			}
 
 			// auto-focus Data Disc
-			if(mounted && (strstr(source, "PSX") || strstr(source, "DVDISO") || strstr(source, "BDISO"))) auto_play(param, false);
+			if(mounted && (strcasestr(source, "PSX") || strcasestr(source, "DVDISO") || strcasestr(source, "BDISO"))) auto_play(param, false);
 		}
 
 		// -------------
@@ -1643,8 +1643,11 @@ static void mount_thread(u64 action)
 	///////////////////////
 	set_mount_type(_path);
 
-	const char *ps = strstr(_path, "/ROMS"); // check is not like /ROMS*/PS*
-	if(!(ps && (ps[5] && ps[6] && ps[7] && (islike(ps + 5, "/PS") || islike(ps + 7, "/PS")))))
+	const char *ps = strcasestr(_path, "/ROMS"); // check if path is /ROMS
+	bool is_roms_path = ps && (ps[5] && ps[6] && ps[7]); // check /ROMS has at least 3 more characters in the path
+	bool is_roms_psiso = is_roms_path && (islike(ps + 5, "/PS")   || islike(ps + 7, "/PS")); // mount /ROMS*/PS*ISO with Cobra (skip PKGLAUNCH)
+	bool is_roms_psx = (is_roms_psiso && (islike(ps + 5, "/PSX/") || islike(ps + 7, "/PSX/")) && isDir(RETROARCH_DIR0)); // mount /ROMS/PSX/ with pcsx_rearmed
+	if( !is_roms_psiso || is_roms_psx)
 	{
 		#include "mount_misc.h" // mount GAMEI, NPDRM, ROMS, PS2 Classic
 	}

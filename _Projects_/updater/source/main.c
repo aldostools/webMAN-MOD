@@ -682,6 +682,7 @@ int main()
 	file_copy(APP_USRDIR "/addons/ps3mon.sprx",    RES_DIR "/ps3mon.sprx");
 	file_copy(APP_USRDIR "/addons/RELOAD_XMB.ISO", RES_DIR "/RELOAD_XMB.ISO");
 	file_copy(APP_USRDIR "/addons/install_ps3-updatelist.txt.pkg",   RES_DIR "/install_ps3-updatelist.txt.pkg");
+	file_copy(APP_USRDIR "/addons/install_wmm_fancontrol.pkg",   RES_DIR "/install_wmm_fancontrol.pkg");
 	file_copy(APP_USRDIR "/addons/install_wmm_full_boot_plugins.txt.pkg",   RES_DIR "/install_wmm_full_boot_plugins.txt.pkg");
 	file_copy(APP_USRDIR "/addons/install_wmm_lite_boot_plugins.txt.pkg",   RES_DIR "/install_wmm_lite_boot_plugins.txt.pkg");
 	file_copy(APP_USRDIR "/addons/boot_mamba.pkg",    RES_DIR "/boot_mamba.pkg");
