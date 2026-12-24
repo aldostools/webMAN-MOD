@@ -1,43 +1,34 @@
 <X version="1.0">
 	<V id="seg_apps_items">
 		<A>
+			<T key="mnu">
+				<P key="icon_rsc"><>tex_album_icon</></P>
+				<P key="child"><>segment</></P>
+			</T>
+			<T key="menu00" include="mnu">
+				<P key="title"><>★ Managers</></P>
+			</T>
+			<T key="menu01" include="mnu">
+				<P key="title"><>★ Emulators</></P>
+			</T>
+			<T key="menu02" include="mnu">
+				<P key="title"><>★ Media Players</></P>
+			</T>
+			<T key="menu03" include="mnu">
+				<P key="title"><>★ Tools</></P>
+			</T>
+			<T key="menu04" include="mnu">
+				<P key="title"><>★ XMB MODs</></P>
+			</T>
+			<T key="menu05" include="mnu">
+				<P key="title"><>★ Custom Firmware MODs</></P>
+			</T>
+			<T key="menu06" include="mnu">
+				<P key="title"><>★ Web Apps Links</></P>
+			</T>
+
 			<T key="inc">
 				<P key="icon"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
-			</T>
-			<T key="menu00">
-				<P key="icon_rsc"><>tex_album_icon</></P>
-				<P key="title"><>★ Managers</></P>
-				<P key="child"><>segment</></P>
-			</T>
-			<T key="menu01">
-				<P key="icon_rsc"><>tex_album_icon</></P>
-				<P key="title"><>★ Emulators</></P>
-				<P key="child"><>segment</></P>
-			</T>
-			<T key="menu02">
-				<P key="icon_rsc"><>tex_album_icon</></P>
-				<P key="title"><>★ Media Players</></P>
-				<P key="child"><>segment</></P>
-			</T>
-			<T key="menu03">
-				<P key="icon_rsc"><>tex_album_icon</></P>
-				<P key="title"><>★ Tools</></P>
-				<P key="child"><>segment</></P>
-			</T>
-			<T key="menu04">
-				<P key="icon_rsc"><>tex_album_icon</></P>
-				<P key="title"><>★ XMB MODs</></P>
-				<P key="child"><>segment</></P>
-			</T>
-			<T key="menu05">
-				<P key="icon_rsc"><>tex_album_icon</></P>
-				<P key="title"><>★ Custom Firmware MODs</></P>
-				<P key="child"><>segment</></P>
-			</T>
-			<T key="menu06">
-				<P key="icon_rsc"><>tex_album_icon</></P>
-				<P key="title"><>★ Web Apps Links</></P>
-				<P key="child"><>segment</></P>
 			</T>
 			<T key="app001" include="inc">
 				<P key="title"><>prepISO 1.33</></P>
@@ -689,7 +680,7 @@
 				<P key="title"><>PS2 GXEMU MODs</></P>
 			</T>
 			<T key="menu14" include="mnu">
-				<P key="title"><>PS2 GXEMU MODs</></P>
+				<P key="title"><>PS2 EMU MODs</></P>
 			</T>
 			<T key="menu15" include="mnu">
 				<P key="title"><>CFW Evilnat 4.93 Latest Fixes</></P>
@@ -820,7 +811,7 @@
 				<P key="title"><>[PS2 NETEMU] PS2 Widescreen Manager</></P>
 			</T>
 			<T key="mod12C" include="inc">
-				<P key="title"><>[PS2 NETEMU] Install ps2_netemu 20260614 with automatic Fan Control on boot</></P>
+				<P key="title"><>[PS2 NETEMU] Install ps2_netemu 20260614 with drastically improved No Blur function compatibility and quality</></P>
 			</T>
 			<T key="mod12B" include="inc">
 				<P key="title"><>[PS2 NETEMU] Install ps2_netemu 20260327 with automatic Fan Control on boot</></P>
@@ -914,12 +905,17 @@
 SQUARE + START toggle fan mode</></P>
 			</T>
 			<T key="mod137" include="inc">
-				<P key="title"><>[PS2 GXEMU] Install ps2_gxemu with automatic Fan Control on boot</></P>
+				<P key="title"><>[PS2 GXEMU] Install ps2_gxemu 20260327 with automatic Fan Control on boot</></P>
 				<P key="info"><>CFW Only. Requires /dev_blind enabled.</></P>
+			</T>
+			<T key="mod138" include="inc">
+				<P key="title"><>[PS2 GXEMU] Install ps2_gxemu 20261220 with FAN control, Antialiasing, PNATCH compatibiliy & Lower input lag</></P>
+				<P key="info"><>CFW Only. Install to to /dev_hdd0/vm/gx. Phat models CECH-C and CECH-E only.</></P>
 			</T>
 		</A>
 		<I>
 			<Q class="type:x-xmb/folder-pixmap" key="mod130" attr="mod130" src="#mod130_link"/>
+			<Q class="type:x-xmb/folder-pixmap" key="mod138" attr="mod138" src="#mod138_link"/>
 			<Q class="type:x-xmb/folder-pixmap" key="mod137" attr="mod137" src="#mod137_link"/>
 			<Q class="type:x-xmb/folder-pixmap" key="mod136" attr="mod136" src="#mod136_link"/>
 			<Q class="type:x-xmb/folder-pixmap" key="mod131" attr="mod131" src="#mod131_link"/>
@@ -1558,6 +1554,20 @@ SQUARE + START toggle fan mode</></P>
 				<P key="info"><>net_package_install</></P>
 				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/MODS/install_ps2_emulators_20260327-req_dev_blind_enabled.pkg</></P>
 				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/MODS/install_ps2_emulators_20260327-req_dev_blind_enabled.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>CUSTOM-INSTALLER_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<V id="mod138_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/MODS/install_ps2_emulators_20261220-req_dev_blind_enabled.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/MODS/install_ps2_emulators_20261220-req_dev_blind_enabled.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
 				<P key="content_id"><>CUSTOM-INSTALLER_00-0000000000000000</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
@@ -2885,6 +2895,10 @@ SQUARE + START toggle fan mode</></P>
 				<P key="title"><>Movian M7</></P>
 				<P key="info"><>10.7 MB</></P>
 			</T>
+			<T key="player105" include="inc">
+				<P key="title"><>Movian HEVC</></P>
+				<P key="info"><>8.2 MB</></P>
+			</T>
 			<T key="player006" include="inc">
 				<P key="title"><>Movian Next</></P>
 				<P key="info"><>7.6 MB</></P>
@@ -2933,6 +2947,7 @@ SQUARE + START toggle fan mode</></P>
 			<Q class="type:x-xmb/folder-pixmap" key="player003" attr="player003" src="#player003_link"/><!-- Yo! Player by mohasi -->
 			<Q class="type:x-xmb/folder-pixmap" key="player004" attr="player004" src="#player004_link"/><!-- CRTube -->
 			<Q class="type:x-xmb/folder-pixmap" key="player005" attr="player005" src="#player005_link"/><!-- Movian M7 -->
+			<Q class="type:x-xmb/folder-pixmap" key="player105" attr="player105" src="#player105_link"/><!-- Movian HEVC -->
 			<Q class="type:x-xmb/folder-pixmap" key="player006" attr="player006" src="#player006_link"/><!-- Movian Next -->
 			<Q class="type:x-xmb/folder-pixmap" key="player007" attr="player007" src="#player007_link"/><!-- PS3MIO -->
 			<Q class="type:x-xmb/folder-pixmap" key="player008" attr="player008" src="#player008_link"/><!-- JellyFin-PS3 -->
@@ -3030,6 +3045,21 @@ SQUARE + START toggle fan mode</></P>
 				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/movianM7-deank-playstation3.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
 				<P key="content_id"><>UP0001-HTSS00003_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- Movian HEVC -->
+	<V id="player105_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/movian-hevc.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/movian-hevc.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-HTSS00005_00-0000000000000000</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>
@@ -3298,6 +3328,10 @@ SQUARE + START toggle fan mode</></P>
 				<P key="title"><>PlayCube by Videogames SCZ</></P>
 				<P key="info"><>3.2 MB - Nintendo GameCube emulator</></P>
 			</T>
+			<T key="emu025" include="inc">
+				<P key="title"><>FAKE-08 by h2ug</></P>
+				<P key="info"><>1.3 MB - Pico-8 emulator</></P>
+			</T>
 		</A>
 		<I>
 			<Q class="type:x-xmb/folder-pixmap" key="emu000" attr="emu000" src="#emu000_link"/><!-- RetroArch CE -->
@@ -3305,7 +3339,7 @@ SQUARE + START toggle fan mode</></P>
 			<Q class="type:x-xmb/folder-pixmap" key="emu002" attr="emu002" src="#emu002_link"/><!-- PPPSSPP PS3 -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu020" attr="emu020" src="#emu020_link"/><!-- PSXONPS3 -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu021" attr="emu021" src="#emu021_link"/><!-- PCSX-Rearmed-PS3 -->
-x			<Q class="type:x-xmb/folder-pixmap" key="emu024" attr="emu024" src="#emu024_link"/><!-- PlayCube -->
+			<Q class="type:x-xmb/folder-pixmap" key="emu024" attr="emu024" src="#emu024_link"/><!-- PlayCube -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu003" attr="emu003" src="#emu003_link"/><!-- salsaDS -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu004" attr="emu004" src="#emu004_link"/><!-- salsa64 -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu005" attr="emu005" src="#emu005_link"/><!-- Cell64 -->
@@ -3325,6 +3359,7 @@ x			<Q class="type:x-xmb/folder-pixmap" key="emu024" attr="emu024" src="#emu024_
 			<Q class="type:x-xmb/folder-pixmap" key="emu008" attr="emu008" src="#emu008_link"/><!-- PicoDrive -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu009" attr="emu009" src="#emu009_link"/><!-- UAE4ALL2HD -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu023" attr="emu023" src="#emu023_link"/><!-- ps3vecX -->
+			<Q class="type:x-xmb/folder-pixmap" key="emu025" attr="emu025" src="#emu025_link"/><!-- FAKE08 -->
 		</I>
 	</V>
 
@@ -3687,7 +3722,7 @@ x			<Q class="type:x-xmb/folder-pixmap" key="emu024" attr="emu024" src="#emu024_
 		</A>
 		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
 	</V>
-	
+
 	<!-- PlayCube -->
 	<V id="emu024_link">
 		<A>
@@ -3697,6 +3732,21 @@ x			<Q class="type:x-xmb/folder-pixmap" key="emu024" attr="emu024" src="#emu024_
 				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/RetroArch_CE/PlayCube.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
 				<P key="content_id"><>UP0001-SCZG00001_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- FAKE08 -->
+	<V id="emu025_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/RetroArch_CE/FAKE-08-PS3.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/RetroArch_CE/FAKE-08-PS3.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-FAKE00008_00-0000000000000000</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>

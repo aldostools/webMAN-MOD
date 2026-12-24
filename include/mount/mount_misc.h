@@ -139,9 +139,19 @@
 		save_file(strconcat(emu_path, "rom.txt"), _path, SAVE_ALL);
 
 		// copy emulator folder
-		char tmp_path[40]; strcopy(tmp_path, PKGLAUNCH_EMU_DIR);
+		char tmp_path[64];
+		#ifndef LITE_EDITION
+		strcopy(tmp_path, PKGLAUNCH_EMU_DIR);
 		del(tmp_path, RECURSIVE_DELETE);
 		folder_copy(emu_path, tmp_path);
+		#else
+		cellFsMkdir(PKGLAUNCH_EMU_DIR, DMODE);
+		cellFsMkdir(PKGLAUNCH_EMU_DIR "USRDIR", DMODE);
+		strcopy(tmp_path, PKGLAUNCH_EMU_DIR "ICON0.PNG"); force_copy(strconcat(emu_path, "ICON0.PNG"), tmp_path);
+		strcopy(tmp_path, PKGLAUNCH_EMU_DIR "PARAM.SFO"); force_copy(strconcat(emu_path, "PARAM.SFO"), tmp_path);
+		strcopy(tmp_path, PKGLAUNCH_EMU_DIR "USRDIR/EBOOT.BIN"); force_copy(strconcat(emu_path, "USRDIR/EBOOT.BIN"), tmp_path);
+		strcopy(tmp_path, PKGLAUNCH_EMU_DIR);
+		#endif
 
 		// set PKGLAUNCH/EMU as app_home application
 		set_app_home(tmp_path);
@@ -171,22 +181,31 @@
 				sys_map_path("/dev_bdvd/PS3_GAME/USRDIR/cores", strconcat(RETROARCH_DIR0, "/USRDIR/cores"));
 				sys_map_path("/app_home/PS3_GAME/USRDIR/cores", strconcat(RETROARCH_DIR0, "/USRDIR/cores"));
 
+				force_copy(PKGLAUNCH_PS3_GAME "/USRDIR/retroarch.rsx", strconcat(PKGLAUNCH_PS3_GAME, "/USRDIR/retroarch.cfg"));
+				cellFsUnlink(PKGLAUNCH_PS3_GAME "/USRDIR/retroarch.rsx");
+			}
+			else if(file_exists(RETROARCH_DIR1))
+			{
+				//sys_map_path(PKGLAUNCH_DIR "/PS3_GAME/USRDIR/cores", RETROARCH_DIR1 "/USRDIR/cores");
+				sys_map_path("/dev_bdvd/PS3_GAME/USRDIR/cores", strconcat(RETROARCH_DIR1, "/USRDIR/cores"));
+				sys_map_path("/app_home/PS3_GAME/USRDIR/cores", strconcat(RETROARCH_DIR1, "/USRDIR/cores"));
+
 				force_copy(PKGLAUNCH_PS3_GAME "/USRDIR/retroarch.cce", strconcat(PKGLAUNCH_PS3_GAME, "/USRDIR/retroarch.cfg"));
 				cellFsUnlink(PKGLAUNCH_PS3_GAME "/USRDIR/retroarch.cce");
 			}
 			else
 			{
-				if(file_exists(RETROARCH_DIR1))
-				{
-					//sys_map_path(PKGLAUNCH_DIR "/PS3_GAME/USRDIR/cores", RETROARCH_DIR1 "/USRDIR/cores");
-					sys_map_path("/dev_bdvd/PS3_GAME/USRDIR/cores", strconcat(RETROARCH_DIR1, "/USRDIR/cores"));
-					sys_map_path("/app_home/PS3_GAME/USRDIR/cores", strconcat(RETROARCH_DIR1, "/USRDIR/cores"));
-				}
-				else
+				if(file_exists(RETROARCH_DIR2))
 				{
 					//sys_map_path(PKGLAUNCH_DIR "/PS3_GAME/USRDIR/cores", RETROARCH_DIR2 "/USRDIR/cores");
 					sys_map_path("/dev_bdvd/PS3_GAME/USRDIR/cores", strconcat(RETROARCH_DIR2, "/USRDIR/cores"));
 					sys_map_path("/app_home/PS3_GAME/USRDIR/cores", strconcat(RETROARCH_DIR2, "/USRDIR/cores"));
+				}
+				else
+				{
+					//sys_map_path(PKGLAUNCH_DIR "/PS3_GAME/USRDIR/cores", RETROARCH_DIR3 "/USRDIR/cores");
+					sys_map_path("/dev_bdvd/PS3_GAME/USRDIR/cores", strconcat(RETROARCH_DIR3, "/USRDIR/cores"));
+					sys_map_path("/app_home/PS3_GAME/USRDIR/cores", strconcat(RETROARCH_DIR3, "/USRDIR/cores"));
 				}
 
 				force_copy(PKGLAUNCH_PS3_GAME "/USRDIR/retroarch.bak", strconcat(PKGLAUNCH_PS3_GAME, "/USRDIR/retroarch.cfg"));

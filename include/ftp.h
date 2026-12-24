@@ -194,6 +194,16 @@ static void send_reply(int conn_s_ftp, int err, const char *filename, char *buff
 	}
 }
 
+static void ftp_tune_sock_buf(int s)
+{
+	if(s < 0) return;
+	static const int k_sb[3] = { _256KB_, _128KB_, _64KB_ };
+	for(int i = 0; i < 3; i++)
+		if(setsockopt(s, SOL_SOCKET, SO_SNDBUF, &k_sb[i], sizeof(k_sb[i])) == 0) break;
+	for(int i = 0; i < 3; i++)
+		if(setsockopt(s, SOL_SOCKET, SO_RCVBUF, &k_sb[i], sizeof(k_sb[i])) == 0) break;
+}
+
 static sys_addr_t allocate_ftp_buffer(sys_addr_t sysmem)
 {
 	if(!sysmem) {sysmem = sys_mem_allocate(BUFFER_SIZE_FTP);}
@@ -364,8 +374,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 									u64 read_e, pos;
 									if(rest) cellFsLseek(fd, rest, CELL_FS_SEEK_SET, &pos);
 
-									//int optval = BUFFER_SIZE_FTP;
-									//setsockopt(data_s, SOL_SOCKET, SO_SNDBUF, &optval, sizeof(optval));
+									ftp_tune_sock_buf(data_s);
 
 									rest = 0, err = FAILED;
 
@@ -491,8 +500,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 
 										send_ftp_ok_150(conn_s_ftp); // File status okay; about to open data connection.
 
-										//int optval = BUFFER_SIZE_FTP;
-										//setsockopt(data_s, SOL_SOCKET, SO_RCVBUF, &optval, sizeof(optval));
+										ftp_tune_sock_buf(data_s);
 
 										while(working && ftp_working)
 										{
@@ -806,6 +814,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 
 							if(data_s >= 0)
 							{
+								ftp_tune_sock_buf(data_s);
 								ssend(conn_s_ftp, FTP_OK_200);		// The requested action has been successfully completed.
 								dataactive = 1;
 							}
@@ -852,11 +861,13 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 
 						if(pasv_s >= 0)
 						{
+							ftp_tune_sock_buf(pasv_s);
 							sprintf(pasv_output, "227 Entering Passive Mode (%s,%i,%i)\r\n", ip_address, p1x, p2x);
 							ssend(conn_s_ftp, pasv_output);
 
 							if((data_s = accept(pasv_s, NULL, NULL)) >= 0)
 							{
+								ftp_tune_sock_buf(data_s);
 								setsockopt(pasv_s, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
 
 								dataactive = 1; break;
@@ -1034,7 +1045,7 @@ static void handleclient_ftp(u64 conn_s_ftp_p)
 							}
 							else
 							{
-								char *size = cpursx + 0x20;
+								char *size = cpursx + 0x40;
 								free_size(d_path, size);
 								sprintf(buffer, "%d [%s] [%s %s]\r\n", is_MLST ? 250 : 226, d_path, size, cpursx);
 								ssend(conn_s_ftp, buffer);

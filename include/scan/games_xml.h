@@ -754,9 +754,11 @@ static bool scan_mygames_xml(u64 conn_s_p)
 	{
 		RETROARCH_DIR = isDir(RETROARCH_DIR0) ? (const char*)RETROARCH_DIR0 :
 						isDir(RETROARCH_DIR1) ? (const char*)RETROARCH_DIR1 :
-												(const char*)RETROARCH_DIR2;
+						isDir(RETROARCH_DIR2) ? (const char*)RETROARCH_DIR2 :
+												(const char*)RETROARCH_DIR3;
 
-		cores_roms = isDir(RETROARCH_DIR0) ? (const char *)"roms/" :
+		cores_roms = isDir(RETROARCH_DIR0) ||
+					 isDir(RETROARCH_DIR1) ? (const char *)"roms/" :
 											 (const char *)"cores/roms/";
 
 		webman_config->roms = c_roms = isDir(PKGLAUNCH_DIR) && isDir(RETROARCH_DIR);
