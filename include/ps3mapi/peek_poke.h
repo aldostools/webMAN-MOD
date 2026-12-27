@@ -153,7 +153,7 @@ static void lv1_poke_hen(u64 addr, u64 value)
 	if(addr >= LV2_OFFSET_ON_LV1)
 		pokeq((addr - LV2_OFFSET_ON_LV1) | BASE_MEMORY, value);
 	else
-		poke_lv1(addr, value);
+		lv1_poke_cfw(addr, value); // 2026/12/27 fixed by @NahuelByte / @Joonie86
 }
 
 static u64 lv1_peek_hen(u64 addr)
@@ -161,7 +161,7 @@ static u64 lv1_peek_hen(u64 addr)
 	if(addr >= LV2_OFFSET_ON_LV1)
 		return peek(addr - LV2_OFFSET_ON_LV1);
 	else
-		return peek_lv1(addr);
+		return lv1_peek_cfw(addr); // 2026/12/27 fixed by @NahuelByte / @Joonie86
 }
 ///////////////////////////////////////////////////
 #endif
