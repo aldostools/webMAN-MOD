@@ -590,13 +590,20 @@ int main(int argc, const char* argv[])
 				if(not_exists(path)) sprintf(path, "%s/fbalpha2012%s", RETROARCH, sufix[i]);
 			}
 			else
-			if(has(path, "FBALPHA/")) sprintf(path, "%s/fbalpha%s",	 RETROARCH, sufix[i]);	else
+			if(has(path, "CPS1/")) sprintf(path, "%s/fbneo_cps12%s",		RETROARCH, sufix[i]);	else
+			if(has(path, "CPS2/")) sprintf(path, "%s/fbalpha2012_cps2%s",	RETROARCH, sufix[i]);	else
+			if(has(path, "FBACPS")) sprintf(path, "%s/fbalpha2012_cps2%s",	RETROARCH, sufix[i]);	else
+			if(has(path, "FBANEO")) sprintf(path, "%s/fbalpha2012_neogeo%s",RETROARCH, sufix[i]);	else
 			if(has(path, "FBA2012/")) sprintf(path, "%s/fbalpha2012%s", RETROARCH, sufix[i]);	else
-			if(has(path, "FBNEO/"))   sprintf(path, "%s/fbneo%s",	   RETROARCH, sufix[i]);	else
-			if(has(path, "NEOCD/"))   sprintf(path, "%s/neocd%s",	   RETROARCH, sufix[i]);	else
+			if(has(path, "FBALPHA/")) sprintf(path, "%s/fbalpha%s", RETROARCH, sufix[i]);	else
+			if(has(path, "FBA2012/")) sprintf(path, "%s/fbalpha2012%s", RETROARCH, sufix[i]);	else
+			if(has(path, "FBNEOCPS")) sprintf(path, "%s/fbneo_cps12%s",	RETROARCH, sufix[i]);	else
+			if(has(path, "FBNEO/"))   sprintf(path, "%s/fbneo%s",	RETROARCH, sufix[i]);	else
+			if(has(path, "NEOCD/"))   sprintf(path, "%s/neocd%s",	RETROARCH, sufix[i]);	else
 			if(has(path, "NEO"))
 			{
 									 sprintf(path, "%s/fbneo_light%s",	RETROARCH, sufix[i]);
+				if(not_exists(path)) sprintf(path, "%s/fbneo_neogeo%s", RETROARCH, sufix[i]);
 				if(not_exists(path)) sprintf(path, "%s/fbneo%s",		RETROARCH, sufix[i]);
 				if(not_exists(path)) sprintf(path, "%s/neocd%s",		RETROARCH, sufix[i]);
 			}
@@ -615,6 +622,9 @@ int main(int argc, const char* argv[])
 			if(has(path, "MAME2003/")) sprintf(path, "%s/mame2003%s",		RETROARCH, sufix[i]);	else
 			if(has(path, "MAMEPLUS/")) sprintf(path, "%s/mame2003_plus%s",	RETROARCH, sufix[i]);	else
 			if(has(path, "MIDWAY/"))   sprintf(path, "%s/mame2003_midway%s", RETROARCH, sufix[i]); else
+
+			if(has(path, "N64/"))  sprintf(path, "%s/salsa64%s", RETROARCH, sufix[i]); else
+			if(has(path, "SALSA64/"))  sprintf(path, "%s/salsa64%s", RETROARCH, sufix[i]); else
 
 			if(has(path, "PSX/"))  sprintf(path, "%s/pcsx_rearmed%s", RETROARCH, sufix[i]); else
 			if(has(path, "PCSX/")) sprintf(path, "%s/pcsx_rearmed%s", RETROARCH, sufix[i]); else
@@ -690,7 +700,7 @@ int main(int argc, const char* argv[])
 			if(has(path, "XSCPU64/")) sprintf(path, "%s/vice_xscpu64%s", RETROARCH, sufix[i]);	else
 			if(has(path, "XCBM25X0/"))sprintf(path, "%s/vice_xcbm5x0%s", RETROARCH, sufix[i]);	else
 
-			if(has(path, "COLECO/"))
+			if(has(path, "COLECO"))
 			{
 									 sprintf(path, "%s/gearcoleco%s",RETROARCH, sufix[i]);
 				if(not_exists(path)) sprintf(path, "%s/bluemsx%s",	 RETROARCH, sufix[i]);
@@ -712,7 +722,7 @@ int main(int argc, const char* argv[])
 			if(has(path, "FUSE/"))	 sprintf(path, "%s/fuse%s",		RETROARCH, sufix[i]);	else
 			if(has(path, "GW/"))	 sprintf(path, "%s/gw%s",		RETROARCH, sufix[i]);	else
 			if(has(path, "O2EM"))	 sprintf(path, "%s/o2em%s",		RETROARCH, sufix[i]);	else
-			if(has(path, "HANDY"))	 sprintf(path, "%s/handy%s",		RETROARCH, sufix[i]);	else
+			if(has(path, "HANDY"))	 sprintf(path, "%s/handy%s",	RETROARCH, sufix[i]);	else
 			if(has(path, "NXENGINE"))sprintf(path, "%s/nxengine%s",	RETROARCH, sufix[i]);	else
 			if(has(path, "DOSBOX/"))
 			{
@@ -720,13 +730,13 @@ int main(int argc, const char* argv[])
 				if(not_exists(path)) sprintf(path, "%s/dosbox%s",	  RETROARCH, sufix[i]);
 			}
 			else
-			if(has(path, "DOS")) sprintf(path, "%s/dosbox%s",	 RETROARCH, sufix[i]); else
+			if(has(path, "DOS")) sprintf(path, "%s/dosbox_svn%s", RETROARCH, sufix[i]); else
 
 			if(has(path, "2048/"))	sprintf(path, "%s/2048%s",		 RETROARCH, sufix[i]);	else
 			if(has(path, "CANNONBALL/")) sprintf(path, "%s/cannonball%s", RETROARCH, sufix[i]);	else
 			if(has(path, "CAP32/"))	sprintf(path, "%s/cap32%s",		 RETROARCH, sufix[i]);	else
-			if(has(path, "DESMUME"))sprintf(path, "%s/desmume2015%s",  RETROARCH, sufix[i]);  else
-			if(has(path, "DS/"))    sprintf(path, "%s/desmume2015%s",  RETROARCH, sufix[i]);  else
+			if(has(path, "DESMUME"))sprintf(path, "%s/desmume2015%s",RETROARCH, sufix[i]);  else
+			if(has(path, "DS/"))    sprintf(path, "%s/desmume2015%s",RETROARCH, sufix[i]);  else
 			if(has(path, "GME/"))	sprintf(path, "%s/gme%s",		 RETROARCH, sufix[i]);	else
 			if(has(path, "JAVAME"))	sprintf(path, "%s/squirreljme%s",RETROARCH, sufix[i]);	else
 			if(has(path, "JME"))	sprintf(path, "%s/squirreljme%s",RETROARCH, sufix[i]);	else
@@ -734,10 +744,10 @@ int main(int argc, const char* argv[])
 			if(has(path, "INTV/"))	sprintf(path, "%s/freeintv%s",   RETROARCH, sufix[i]);	else
 			if(has(path, "MU/"))	sprintf(path, "%s/mu%s",		 RETROARCH, sufix[i]);	else
 			if(has(path, "PALM/"))	sprintf(path, "%s/mu%s",		 RETROARCH, sufix[i]);	else
-			if(has(path, "POKEMINI/"))sprintf(path, "%s/pokemini%s",	 RETROARCH, sufix[i]);	else
+			if(has(path, "POKEMINI/"))sprintf(path, "%s/pokemini%s", RETROARCH, sufix[i]);	else
 			if(has(path, "SCUMMVM/"))sprintf(path, "%s/scummvm%s",	 RETROARCH, sufix[i]);	else
 			if(has(path, "SQUIRREL"))sprintf(path, "%s/squirreljme%s",RETROARCH, sufix[i]);	else
-			if(has(path, "THEODORE/"))sprintf(path, "%s/theodore%s",	 RETROARCH, sufix[i]);	else
+			if(has(path, "THEODORE/"))sprintf(path, "%s/theodore%s", RETROARCH, sufix[i]);	else
 			if(has(path, "VECX/"))	sprintf(path, "%s/vecx%s",		 RETROARCH, sufix[i]);	else
 
 			// Cores formerly included in RetroArch but not supported on PS3
@@ -746,7 +756,7 @@ int main(int argc, const char* argv[])
 			if(has(path, "MRBOOM/"))	sprintf(path, "%s/mrboom%s",	 RETROARCH, sufix[i]);	else
 			if(has(path, "ECWOLF/"))	sprintf(path, "%s/ecwolf%s",	 RETROARCH, sufix[i]);	else
 			if(has(path, "FREECHAF/"))	sprintf(path, "%s/freechaf%s",	 RETROARCH, sufix[i]);	else
-			if(has(path, "LUA/"))		sprintf(path, "%s/lutro%s",		RETROARCH, sufix[i]);	else
+			if(has(path, "LUA/"))		sprintf(path, "%s/lutro%s",		 RETROARCH, sufix[i]);	else
 			if(has(path, "NEKOP2/"))	sprintf(path, "%s/nekop2%s",	 RETROARCH, sufix[i]);	else
 			if(has(path, "NP2KAI/"))	sprintf(path, "%s/np2kai%s",	 RETROARCH, sufix[i]);	else
 			if(has(path, "QUAKE2/"))	sprintf(path, "%s/vitaquake2%s", RETROARCH, sufix[i]);	else
@@ -762,6 +772,30 @@ int main(int argc, const char* argv[])
 					if(extension[1] == '.') {extension[0] = '.', extension[1] = extension[2], extension[2] = extension[3], extension[3] = 0;}
 					if(extension[2] == '.') {extension[0] = '.', extension[1] = extension[3], extension[2] = extension[3] = 0;}
 
+					if(strcasestr(".Z64|.N64|.V64", extension))
+					{
+						sprintf(path, "%s/salsa64%s", RETROARCH, sufix[i]);
+					}
+					else
+					if(strcasestr(".CUE|.IMG|.MDF|.PBP|.TOC|.CBN|.M3U|.CCD|.ISO", extension))
+					{
+						sprintf(path, "%s/pcsx_rearmed%s", RETROARCH, sufix[i]);
+					}
+					else
+					if(strcasestr(".CHD", extension))
+					{
+						if( strcasestr(path, "PSX") || strcasestr(path, "PS1") || strcasestr(path, "PSONE") ||
+							strcasestr(path, "SLUS") || strcasestr(path, "SCUS") || strcasestr(path, "SPUS") ||
+							strcasestr(path, "SLES") || strcasestr(path, "SCES") || strcasestr(path, "SLED") || strcasestr(path, "SCED") ||
+							strcasestr(path, "SLPS") || strcasestr(path, "SLPM") || strcasestr(path, "SCPS") || strcasestr(path, "SCPM") ||
+							strcasestr(path, "SLKA") || strcasestr(path, "SIPS") || strcasestr(path, "ESPM") || strcasestr(path, "SCZS") ||
+							strcasestr(path, "PAPX") || strcasestr(path, "PBPX") || strcasestr(path, "PCPX") || strcasestr(path, "PDPX") ||
+							strcasestr(path, "PEPX") || strcasestr(path, "PTPX") || strcasestr(path, "PUPX") || strcasestr(path, "PCPD") )
+							sprintf(path, "%s/pcsx_rearmed%s", RETROARCH, sufix[i]);
+						else
+							sprintf(path, "%s/neocd%s", RETROARCH, sufix[i]);
+					}
+					else
 					if(strcasestr(".SMC|.SWC|.FIG|.SFC|.ZIP|.GD3|.GD7|.DX2|.BSX", extension))
 					{
 											 sprintf(path, "%s/snes9x2010%s",	  RETROARCH, sufix[i]);
@@ -820,7 +854,6 @@ int main(int argc, const char* argv[])
 						if(not_exists(path)) sprintf(path, "%s/fmsx%s",	RETROARCH, sufix[i]);
 					}
 					else
-					if(strcasestr(".CHD", extension))	   sprintf(path, "%s/neocd%s",			 RETROARCH, sufix[i]);  else
 					if(strcasestr(".PCE", extension))
 					{
 											 sprintf(path, "%s/mednafen_pce_fast%s", RETROARCH, sufix[i]);
@@ -832,25 +865,26 @@ int main(int argc, const char* argv[])
 						if(not_exists(path)) sprintf(path, "%s/stella%s",	 RETROARCH, sufix[i]);
 					}
 					else
-					if(strcasestr(".UZE", extension))		sprintf(path, "%s/uzem%s",			  RETROARCH, sufix[i]);  else
-					if(strcasestr(".7z", extension))		sprintf(path, "%s/fbneo%s",			 RETROARCH, sufix[i]);  else // Arcade (FinalBurn Neo)
+					if(strcasestr(".WL6|.N3D|.SOD|.SDM|.WL1|.PK3", extension)) sprintf(path, "%s/ecwolf%s",			RETROARCH, sufix[i]);	else
+					if(strcasestr(".UZE", extension))		sprintf(path, "%s/uzem%s",			RETROARCH, sufix[i]);	else
+					if(strcasestr(".7z", extension))		sprintf(path, "%s/fbneo%s",			RETROARCH, sufix[i]);	else // Arcade (FinalBurn Neo)
 					if(strcasestr(".XFD|.ATR|.ATX|.CDM|.CAS|.A52|.XEX", extension)) sprintf(path, "%s/atari800%s", RETROARCH, sufix[i]); else
-					if(strcasestr(".A78", extension))		sprintf(path, "%s/prosystem%s",	  RETROARCH, sufix[i]);	 else
-					if(strcasestr(".PAK", extension))		sprintf(path, "%s/tyrquake%s",	   RETROARCH, sufix[i]);	 else
-					if(strcasestr(".WAD|.IWAD", extension))	sprintf(path, "%s/prboom%s",		 RETROARCH, sufix[i]);	 else
-					if(strcasestr(".NGP|.NGC", extension))	sprintf(path, "%s/mednafen_ngp%s",   RETROARCH, sufix[i]);	 else
-					if(strcasestr(".VB|.VBOY", extension))	sprintf(path, "%s/mednafen_vb%s",	RETROARCH, sufix[i]);	 else
-					if(strcasestr(".WS|.WSC", extension))	sprintf(path, "%s/mednafen_wswan%s", RETROARCH, sufix[i]);	 else
-					if(strcasestr(".MGW", extension))		sprintf(path, "%s/gw%s",			 RETROARCH, sufix[i]);	 else
+					if(strcasestr(".A78", extension))		sprintf(path, "%s/prosystem%s",		RETROARCH, sufix[i]);	else
+					if(strcasestr(".PAK", extension))		sprintf(path, "%s/tyrquake%s",		RETROARCH, sufix[i]);	else
+					if(strcasestr(".WAD|.IWAD", extension))	sprintf(path, "%s/prboom%s",		RETROARCH, sufix[i]);	else
+					if(strcasestr(".NGP|.NGC", extension))	sprintf(path, "%s/mednafen_ngp%s",  RETROARCH, sufix[i]);	else
+					if(strcasestr(".VB|.VBOY", extension))	sprintf(path, "%s/mednafen_vb%s",	RETROARCH, sufix[i]);	else
+					if(strcasestr(".WS|.WSC", extension))	sprintf(path, "%s/mednafen_wswan%s",RETROARCH, sufix[i]);	else
+					if(strcasestr(".MGW", extension))		sprintf(path, "%s/gw%s",			RETROARCH, sufix[i]);	else
 					if(strcasestr(".J64|.JAG|.ABS|.COF", extension)) sprintf(path, "%s/virtualjaguar%s", RETROARCH, sufix[i]); else
-					if(strcasestr(".LNX", extension))		sprintf(path, "%s/handy%s",	RETROARCH, sufix[i]);		   else
-					if(strcasestr(".VEC", extension))		sprintf(path, "%s/vecx%s",	 RETROARCH, sufix[i]);		   else
-					if(strcasestr(".EXE", extension))		sprintf(path, "%s/nxengine%s", RETROARCH, sufix[i]);		   else
+					if(strcasestr(".LNX", extension))		sprintf(path, "%s/handy%s",		RETROARCH, sufix[i]);		else
+					if(strcasestr(".VEC", extension))		sprintf(path, "%s/vecx%s",		RETROARCH, sufix[i]);		else
+					if(strcasestr(".EXE", extension))		sprintf(path, "%s/nxengine%s",	RETROARCH, sufix[i]);		else
 					if(strcasestr(".ADF|.DMS|.FDI|.IPF|.UAE", extension)) sprintf(path, "%s/puae%s", RETROARCH, sufix[i]); else
 					if(strcasestr(".D64|.D71|.D80|.D81|.D82|.G64||.G41|.X64|.T64|.TAP|.PRG|.P00|.CRT|.D6Z|.D7Z|.D8Z|.G6Z|.G4Z|.X6Z", extension)) sprintf(path, "%s/vice_x64%s", RETROARCH, sufix[i]); else
-					if(strcasestr(".P|.TZX|.T81", extension))sprintf(path, "%s/81%s",		RETROARCH, sufix[i]);		  else
-					if(strcasestr(".LUTRO|.LUA", extension)) sprintf(path, "%s/lutro%s",	 RETROARCH, sufix[i]);		  else
-					if(strcasestr(".CHF", extension))		 sprintf(path, "%s/freechaf%s",  RETROARCH, sufix[i]);		  else // Fairchild ChannelF (FreeChaF)
+					if(strcasestr(".P|.TZX|.T81", extension))sprintf(path, "%s/81%s",		RETROARCH, sufix[i]);		else
+					if(strcasestr(".LUTRO|.LUA", extension)) sprintf(path, "%s/lutro%s",	RETROARCH, sufix[i]);		else
+					if(strcasestr(".CHF", extension))		 sprintf(path, "%s/freechaf%s", RETROARCH, sufix[i]);		else // Fairchild ChannelF (FreeChaF)
 					if(strcasestr(VIDEO_EXTENSIONS, extension)) {sprintf(path, "%s", SHOWTIME); break;} else
 					if(strcasestr(AUDIO_EXTENSIONS, extension)) {sprintf(path, "%s", SHOWTIME); break;}
 				}
