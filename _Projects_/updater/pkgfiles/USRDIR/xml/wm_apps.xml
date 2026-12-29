@@ -2320,6 +2320,10 @@ SQUARE + START toggle fan mode</></P>
 				<P key="title"><>PC Stream PS3</></P>
 				<P key="info"><>6.8 MB - Moonlight client for Sunshine PC servers</></P>
 			</T>
+			<T key="mgr019" include="inc">
+				<P key="title"><>zftpd + http server</></P>
+				<P key="info"><>1.0 MB - FTP + HTTP servers on ports 2121 and 8888</></P>
+			</T>
 
 			<T key="mgr021" include="inc">
 				<P key="title"><>Apollo Save Tool MOD</></P>
@@ -2331,7 +2335,7 @@ SQUARE + START toggle fan mode</></P>
 			</T>
 			<T key="mgr023" include="inc">
 				<P key="title"><>PKGi</></P>
-				<P key="info"><>1.6 MB</></P>
+				<P key="info"><>1.9 MB</></P>
 			</T>
 			<T key="mgr024" include="inc">
 				<P key="title"><>FPKGi+ for PS3</></P>
@@ -2391,6 +2395,7 @@ SQUARE + START toggle fan mode</></P>
 			<Q class="type:x-xmb/folder-pixmap" key="mgr016" attr="mgr016" src="#mgr016_link"/><!-- TEE-Remote-Play -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr017" attr="mgr017" src="#mgr017_link"/><!-- Cell Stream by mohasi -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr018" attr="mgr018" src="#mgr018_link"/><!-- PCStream-PS3 -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr019" attr="mgr019" src="#mgr019_link"/><!-- zftpd-ps3 -->
 
 			<Q class="type:x-xmb/folder-pixmap" key="mgr021" attr="mgr021" src="#mgr021_link"/><!-- Apollo Save Tool -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr022" attr="mgr022" src="#mgr022_link"/><!-- Artemis GUI [Cheats] -->
@@ -2678,6 +2683,20 @@ SQUARE + START toggle fan mode</></P>
 		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
 	</V>
 
+	<!-- zftpd-ps3 -->
+	<V id="mgr019_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/zftpd-ps3.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/zftpd-ps3.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-ZFTPD0001_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
 	<!-- Apollo Save Tool -->
 	<V id="mgr021_link">
 		<A>
@@ -2870,6 +2889,10 @@ SQUARE + START toggle fan mode</></P>
 			<T key="inc">
 				<P key="icon"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
+			<T key="playerQHD" include="inc">
+				<P key="title"><>TEE 4K / 1440p Patcher</></P>
+				<P key="info"><>0.3 MB - LV1 patch to enable HDMI output in 4K / QHD</></P>
+			</T>
 			<T key="player000" include="inc">
 				<P key="title"><>TEE Media Player</></P>
 				<P key="info"><>3.9 MB - Play Matroska / MP4 / MOV / WebM / IVF / HEVC up to 4K</></P>
@@ -2941,6 +2964,7 @@ SQUARE + START toggle fan mode</></P>
 			</T>
 		</A>
 		<I>
+			<Q class="type:x-xmb/folder-pixmap" key="playerQHD" attr="playerQHD" src="#playerQHD_link"/><!-- TEE-4K-1440p-Patcher -->
 			<Q class="type:x-xmb/folder-pixmap" key="player000" attr="player000" src="#player000_link"/><!-- TEE-Media-Player-PS3 -->
 			<Q class="type:x-xmb/folder-pixmap" key="player001" attr="player001" src="#player001_link"/><!-- TEE-Witch-PS3 -->
 			<Q class="type:x-xmb/folder-pixmap" key="player002" attr="player002" src="#player002_link"/><!-- TEE-Vanced YT Player -->
@@ -2960,6 +2984,22 @@ SQUARE + START toggle fan mode</></P>
 			<Q class="type:x-xmb/folder-pixmap" key="player015" attr="player015" src="#player015_link"/><!-- Monochrome PS3 -->
 		</I>
 	</V>
+
+	<!-- TEE-4K-1440p-Patcher -->
+	<V id="playerQHD_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/TEE-4K-1440p-Patcher.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/TEE-4K-1440p-Patcher.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>HB0001-TEEH00001_00-TEEHIRES00000001</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
 
 	<!-- TEE-Media-Player-PS3 -->
 	<V id="player000_link">
@@ -3228,6 +3268,10 @@ SQUARE + START toggle fan mode</></P>
 			<T key="inc">
 				<P key="icon"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
+			<T key="emu100" include="inc">
+				<P key="title"><>RetroRSX</></P>
+				<P key="info"><>251 MB - Multiple emulator engines. Fork of RetroArch</></P>
+			</T>
 			<T key="emu000" include="inc">
 				<P key="title"><>RetroArch Community Edition</></P>
 				<P key="info"><>606 MB - Multiple emulator engines</></P>
@@ -3334,6 +3378,7 @@ SQUARE + START toggle fan mode</></P>
 			</T>
 		</A>
 		<I>
+			<Q class="type:x-xmb/folder-pixmap" key="emu100" attr="emu100" src="#emu100_link"/><!-- RetroRSX -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu000" attr="emu000" src="#emu000_link"/><!-- RetroArch CE -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu001" attr="emu001" src="#emu001_link"/><!-- RetroArch PS3 Overlays -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu002" attr="emu002" src="#emu002_link"/><!-- PPPSSPP PS3 -->
@@ -3361,6 +3406,21 @@ SQUARE + START toggle fan mode</></P>
 			<Q class="type:x-xmb/folder-pixmap" key="emu023" attr="emu023" src="#emu023_link"/><!-- ps3vecX -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu025" attr="emu025" src="#emu025_link"/><!-- FAKE08 -->
 		</I>
+	</V>
+
+	<!-- RetroRSX -->
+	<V id="emu100_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/RetroArch_CE/RetroRSX.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/RetroArch_CE/RetroRSX.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-RRSX00001_00-0000000000000001</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
 	</V>
 
 	<!-- RetroArch CE -->
