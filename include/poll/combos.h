@@ -108,8 +108,7 @@
 			#endif
 			if(cellPadGetInfo2(&padinfo) == CELL_OK)
 			{
-				for(u8 p = 0; p < 8; p++)
-					if((padinfo.port_status[p] == CELL_PAD_STATUS_CONNECTED) && (cellPadGetData(p, &pad_data) == CELL_PAD_OK) && (pad_data.len > 0)) break;
+				read_pads(&padinfo);
 			}
 
 			if(pad_data.len > 0)
