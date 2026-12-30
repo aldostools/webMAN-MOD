@@ -244,6 +244,16 @@ static CellPadData pad_read(void)
 	return pad_data;
 }
 
+static bool is_pad_connected(void)
+{
+	CellPadInfo2 padinfo;
+	if(cellPadGetInfo2(&padinfo) == CELL_OK)
+		for(u8 p = 0; p < 8; p++)
+			if(padinfo.port_status[p] == CELL_PAD_STATUS_CONNECTED) return true;
+
+	return false;
+}
+
 static bool is_pressed(u32 buttons)
 {
 	pad_data = pad_read();

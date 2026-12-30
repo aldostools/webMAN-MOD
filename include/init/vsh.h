@@ -252,7 +252,10 @@ static void exec_xmb_item(const char *category, const char *seg_name, bool execu
 
 			for(n = 0; n < timeout; n++)
 			{
-				if(abort_autoplay() || IS_INGAME) return;
+				// if(abort_autoplay() || IS_INGAME) return; // replaced with the following 2 ifs // 2026-12-30 by @NTMPowers
+				// pad_read() blocks for 200ms when there is no pad (e.g. only a BD remote is used)
+				if(is_pad_connected() && abort_autoplay()) return;
+				if(IS_INGAME || !get_explore_interface()) return; // disc already started
 
 				if((n < icon_found) && file_exists(XMB_DISC_ICON)) {n = icon_found;}
 				wait = (n < icon_found) || execute;

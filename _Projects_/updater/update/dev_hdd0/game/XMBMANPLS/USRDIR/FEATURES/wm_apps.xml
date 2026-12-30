@@ -2374,6 +2374,10 @@ SQUARE + START toggle fan mode</></P>
 				<P key="title"><>DreamShelf</></P>
 				<P key="info"><>21.5 MB</></P>
 			</T>
+			<T key="mgr036" include="inc">
+				<P key="title"><>USB Format Tool</></P>
+				<P key="info"><>0.9 MB</></P>
+			</T>
 		</A>
 		<I>
 			<Q class="type:x-xmb/folder-pixmap" key="mgr000" attr="mgr000" src="#mgr000_link"/><!-- multiMAN -->
@@ -2403,13 +2407,14 @@ SQUARE + START toggle fan mode</></P>
 			<Q class="type:x-xmb/folder-pixmap" key="mgr024" attr="mgr024" src="#mgr024_link"/><!-- FPKGi+ for PS3 -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr025" attr="mgr025" src="#mgr025_link"/><!-- Swarm by mohasi -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr026" attr="mgr026" src="#mgr026_link"/><!-- SaberFetch -->
-			<Q class="type:x-xmb/folder-pixmap" key="mgr027" attr="mgr027" src="#mgr027_link"/><!-- SaberFetch -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr027" attr="mgr027" src="#mgr027_link"/><!-- PKGManager -->
 
 			<Q class="type:x-xmb/folder-pixmap" key="mgr031" attr="mgr031" src="#mgr031_link"/><!-- HomeTidy -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr032" attr="mgr032" src="#mgr032_link"/><!-- SaberPlugins -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr033" attr="mgr033" src="#mgr033_link"/><!-- Boot Gallery -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr034" attr="mgr034" src="#mgr034_link"/><!-- PS3 PlayTime Tracker -->
 			<Q class="type:x-xmb/folder-pixmap" key="mgr035" attr="mgr035" src="#mgr035_link"/><!-- DreamShelf -->
+			<Q class="type:x-xmb/folder-pixmap" key="mgr036" attr="mgr036" src="#mgr036_link"/><!-- ps3-usbformat -->
 		</I>
 	</V>
 
@@ -2877,6 +2882,21 @@ SQUARE + START toggle fan mode</></P>
 		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
 	</V>
 
+	<!-- ps3-usbformat -->
+	<V id="mgr036_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ps3-usbformat.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/ps3-usbformat.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-USBFMT001_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
 	<!-- Media Players -->
 	<V id="seg_players">
 		<I>
@@ -2962,6 +2982,10 @@ SQUARE + START toggle fan mode</></P>
 				<P key="title"><>Monochrome PS3</></P>
 				<P key="info"><>1.6 MB</></P>
 			</T>
+			<T key="player016" include="inc">
+				<P key="title"><>CellTV</></P>
+				<P key="info"><>2.1 MB</></P>
+			</T>
 		</A>
 		<I>
 			<Q class="type:x-xmb/folder-pixmap" key="playerQHD" attr="playerQHD" src="#playerQHD_link"/><!-- TEE-4K-1440p-Patcher -->
@@ -2982,6 +3006,7 @@ SQUARE + START toggle fan mode</></P>
 			<Q class="type:x-xmb/folder-pixmap" key="player013" attr="player013" src="#player013_link"/><!-- air-ps3-visualizer -->
 			<Q class="type:x-xmb/folder-pixmap" key="player014" attr="player014" src="#player014_link"/><!-- Resonant for Plex -->
 			<Q class="type:x-xmb/folder-pixmap" key="player015" attr="player015" src="#player015_link"/><!-- Monochrome PS3 -->
+			<Q class="type:x-xmb/folder-pixmap" key="player016" attr="player016" src="#player016_link"/><!-- CellTV -->
 		</I>
 	</V>
 
@@ -3250,6 +3275,21 @@ SQUARE + START toggle fan mode</></P>
 				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/monochrome_ps3.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
 				<P key="content_id"><>UP0001-MONO00024_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- CellTV -->
+	<V id="player016_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/CellTV.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/Addons/CellTV.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-CLTV00001_00-0000000000000000</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>
