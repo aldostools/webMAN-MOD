@@ -78,7 +78,10 @@ if(is_ingame_first_15_seconds() == false)
 					set_fan_speed(old_fan);
 				}
 				else
+				{
+					old_fan = 0;
 					sys_sm_set_fan_policy(0, 1, 0); // SYSCON < 60°C
+				}
 			}
 		}
 		////////////////////////// DYNAMIC FAN CONTROL ///////////////////////////
