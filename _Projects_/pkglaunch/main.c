@@ -623,12 +623,15 @@ int main(int argc, const char* argv[])
 			if(has(path, "MAMEPLUS/")) sprintf(path, "%s/mame2003_plus%s",	RETROARCH, sufix[i]);	else
 			if(has(path, "MIDWAY/"))   sprintf(path, "%s/mame2003_midway%s", RETROARCH, sufix[i]); else
 
+			// RetroRSX
 			if(has(path, "N64/"))  sprintf(path, "%s/salsa64%s", RETROARCH, sufix[i]); else
 			if(has(path, "SALSA64/"))  sprintf(path, "%s/salsa64%s", RETROARCH, sufix[i]); else
-
+			if(has(path, "DREAMCAST/"))sprintf(path, "%s/notdc%s",   RETROARCH, sufix[i]); else
+			if(has(path, "GAMECUBE/")) sprintf(path, "%s/external_harissacube%s", RETROARCH, sufix[i]); else
 			if(has(path, "PSX/"))  sprintf(path, "%s/pcsx_rearmed%s", RETROARCH, sufix[i]); else
 			if(has(path, "PCSX/")) sprintf(path, "%s/pcsx_rearmed%s", RETROARCH, sufix[i]); else
 			if(strcasestr(path, "PSXISO")) sprintf(path, "%s/pcsx_rearmed%s", RETROARCH, sufix[i]); else
+			//
 
 			if(has(path, "QUAKE/"))  sprintf(path, "%s/tyrquake%s",   RETROARCH, sufix[i]);	else
 			if(has(path, "DOOM/"))   sprintf(path, "%s/prboom%s",	 RETROARCH, sufix[i]);		else
@@ -700,7 +703,7 @@ int main(int argc, const char* argv[])
 			if(has(path, "XSCPU64/")) sprintf(path, "%s/vice_xscpu64%s", RETROARCH, sufix[i]);	else
 			if(has(path, "XCBM25X0/"))sprintf(path, "%s/vice_xcbm5x0%s", RETROARCH, sufix[i]);	else
 
-			if(has(path, "COLECO"))
+			if(has(path, "COLECO")) // COLECO / COLECOVISION
 			{
 									 sprintf(path, "%s/gearcoleco%s",RETROARCH, sufix[i]);
 				if(not_exists(path)) sprintf(path, "%s/bluemsx%s",	 RETROARCH, sufix[i]);
@@ -772,6 +775,7 @@ int main(int argc, const char* argv[])
 					if(extension[1] == '.') {extension[0] = '.', extension[1] = extension[2], extension[2] = extension[3], extension[3] = 0;}
 					if(extension[2] == '.') {extension[0] = '.', extension[1] = extension[3], extension[2] = extension[3] = 0;}
 
+					// RetroRSX
 					if(strcasestr(".Z64|.N64|.V64", extension))
 					{
 						sprintf(path, "%s/salsa64%s", RETROARCH, sufix[i]);
@@ -780,6 +784,16 @@ int main(int argc, const char* argv[])
 					if(strcasestr(".CUE|.IMG|.MDF|.PBP|.TOC|.CBN|.M3U|.CCD|.ISO", extension))
 					{
 						sprintf(path, "%s/pcsx_rearmed%s", RETROARCH, sufix[i]);
+					}
+					else
+					if(strcasestr(".GDI|.CDI|.MDS|.ELF", extension))
+					{
+						sprintf(path, "%s/notdc%s", RETROARCH, sufix[i]);
+					}
+					else
+					if(strcasestr(".GCM|.CISO", extension))
+					{
+						sprintf(path, "%s/external_harissacube%s", RETROARCH, sufix[i]);
 					}
 					else
 					if(strcasestr(".CHD", extension))
@@ -796,6 +810,7 @@ int main(int argc, const char* argv[])
 							sprintf(path, "%s/neocd%s", RETROARCH, sufix[i]);
 					}
 					else
+					// RetroArch
 					if(strcasestr(".SMC|.SWC|.FIG|.SFC|.ZIP|.GD3|.GD7|.DX2|.BSX", extension))
 					{
 											 sprintf(path, "%s/snes9x2010%s",	  RETROARCH, sufix[i]);

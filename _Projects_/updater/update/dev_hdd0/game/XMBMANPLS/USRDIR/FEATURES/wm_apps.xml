@@ -3405,8 +3405,8 @@ SQUARE + START toggle fan mode</></P>
 				<P key="info"><>3.5 MB - Dreamcast emulator - Fork of NotDC</></P>
 			</T>
 			<T key="emu023" include="inc">
-				<P key="title"><>PS3VecX by tbwcjw</></P>
-				<P key="info"><>1 MB - Vectrex emulator</></P>
+				<P key="title"><>TEE-IIW-CUBE-PS3 by TheErsysEnding</></P>
+				<P key="info"><>3.1 MB - Nintendo Wii and GameCube emulator</></P>
 			</T>
 			<T key="emu024" include="inc">
 				<P key="title"><>PlayCube by Videogames SCZ</></P>
@@ -3416,6 +3416,10 @@ SQUARE + START toggle fan mode</></P>
 				<P key="title"><>FAKE-08 by h2ug</></P>
 				<P key="info"><>1.3 MB - Pico-8 emulator</></P>
 			</T>
+			<T key="emu026" include="inc">
+				<P key="title"><>PS3VecX by tbwcjw</></P>
+				<P key="info"><>1 MB - Vectrex emulator</></P>
+			</T>
 		</A>
 		<I>
 			<Q class="type:x-xmb/folder-pixmap" key="emu100" attr="emu100" src="#emu100_link"/><!-- RetroRSX -->
@@ -3424,6 +3428,7 @@ SQUARE + START toggle fan mode</></P>
 			<Q class="type:x-xmb/folder-pixmap" key="emu002" attr="emu002" src="#emu002_link"/><!-- PPPSSPP PS3 -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu020" attr="emu020" src="#emu020_link"/><!-- PSXONPS3 -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu021" attr="emu021" src="#emu021_link"/><!-- PCSX-Rearmed-PS3 -->
+			<Q class="type:x-xmb/folder-pixmap" key="emu023" attr="emu023" src="#emu023_link"/><!-- TEE-IIW-CUBE-PS3 -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu024" attr="emu024" src="#emu024_link"/><!-- PlayCube -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu003" attr="emu003" src="#emu003_link"/><!-- salsaDS -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu004" attr="emu004" src="#emu004_link"/><!-- salsa64 -->
@@ -3443,8 +3448,8 @@ SQUARE + START toggle fan mode</></P>
 			<Q class="type:x-xmb/folder-pixmap" key="emu019" attr="emu019" src="#emu019_link"/><!-- Pluffle3 -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu008" attr="emu008" src="#emu008_link"/><!-- PicoDrive -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu009" attr="emu009" src="#emu009_link"/><!-- UAE4ALL2HD -->
-			<Q class="type:x-xmb/folder-pixmap" key="emu023" attr="emu023" src="#emu023_link"/><!-- ps3vecX -->
 			<Q class="type:x-xmb/folder-pixmap" key="emu025" attr="emu025" src="#emu025_link"/><!-- FAKE08 -->
+			<Q class="type:x-xmb/folder-pixmap" key="emu026" attr="emu026" src="#emu026_link"/><!-- ps3vecX -->
 		</I>
 	</V>
 
@@ -3808,15 +3813,15 @@ SQUARE + START toggle fan mode</></P>
 		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
 	</V>
 	
-	<!-- ps3vecX -->
+	<!-- TEE-IIW-CUBE-PS3 -->
 	<V id="emu023_link">
 		<A>
 			<T key="pkg_link">
 				<P key="info"><>net_package_install</></P>
-				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/RetroArch_CE/ps3vecX.pkg</></P>
-				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/RetroArch_CE/ps3vecX.pkg</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/RetroArch_CE/TEE-IIW-CUBE-PS3.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/RetroArch_CE/TEE-IIW-CUBE-PS3.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
-				<P key="content_id"><>UP0001-PS3VECX01_00-0000000000000000</></P>
+				<P key="content_id"><>UP0001-HCUBE0001_00-0000000000000000</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>
@@ -3847,6 +3852,21 @@ SQUARE + START toggle fan mode</></P>
 				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/RetroArch_CE/FAKE-08-PS3.pkg</></P>
 				<P key="content_name"><>msg_install</></P>
 				<P key="content_id"><>UP0001-FAKE00008_00-0000000000000000</></P>
+				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
+			</T>
+		</A>
+		<I><Item class="type:x-xmb/xmlnpsignup" key="pkg_link" attr="pkg_link"/></I>
+	</V>
+
+	<!-- ps3vecX -->
+	<V id="emu026_link">
+		<A>
+			<T key="pkg_link">
+				<P key="info"><>net_package_install</></P>
+				<P key="pkg_src"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/RetroArch_CE/ps3vecX.pkg</></P>
+				<P key="pkg_src_qa"><>https://gh-proxy.com/github.com/aldostools/Resources/releases/download/RetroArch_CE/ps3vecX.pkg</></P>
+				<P key="content_name"><>msg_install</></P>
+				<P key="content_id"><>UP0001-PS3VECX01_00-0000000000000000</></P>
 				<P key="prod_pict_path"><>/dev_hdd0//game/XMBMANPLS/USRDIR/IMAGES/package.png</></P>
 			</T>
 		</A>

@@ -22,6 +22,8 @@ static inline void _sys_ppu_thread_exit(u64 val)
 
 static void finalize_module(void)
 {
+	if(sensor_board) { system_call_1(83, sensor_board); } // sys_event_flag_destroy
+
 	u64 meminfo[5];
 
 	meminfo[0] = 0x28;

@@ -8,6 +8,7 @@ if(is_ingame_first_15_seconds() == false)
 		t1 = t2 = 0;
 		get_temperature(0, &t1); // CPU: 3E030000 -> 3E.03°C -> 62.(03/256)°C
 		get_temperature(1, &t2); // RSX: 3E030000 -> 3E.03°C -> 62.(03/256)°C
+		publish_sensors(t1, t2, old_fan);
 
 		#ifndef LITE_EDITION
 		if(webman_config->chart && ++chart_count >= 4)
