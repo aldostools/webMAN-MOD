@@ -172,7 +172,7 @@ static void poll_start_play_time(void)
 		// increase fan speed in manual mode if webman_config->man_ingame > 0
 		if(!max_temp && webman_config->fanc)
 		{
-			while(is_ingame_first_15_seconds()) sys_ppu_thread_sleep(1);
+			while(working && is_ingame_first_15_seconds()) sys_ppu_thread_sleep(1);
 			reset_fan_mode();
 		}
 	}
