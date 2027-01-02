@@ -125,12 +125,17 @@
 	// mount ROMS game
 	// ------------------
 	#ifdef MOUNT_ROMS
-	#define N64_EMULATOR_DIR	"/dev_hdd0/game/SLSA00064/"
+	#define N64_EMULATOR_DIR	"/dev_hdd0//game/SLSA00064/"
+	#define DC_EMULATOR_DIR		"/dev_hdd0//game/NOTDC0000/"
 
 	char *emu_path = NULL;
 	if((strcasestr(".z64.n64.v64", ext) || strstr(_path, "/salsa64") || strcasestr(_path, "/ROMS/N64")) && is_app_dir(N64_EMULATOR_DIR, ""))
 	{
 		emu_path = (char*)N64_EMULATOR_DIR;
+	}
+	else if((strcasestr(".gdi.cdi", ext) || strstr(_path, "/NotDC") || strcasestr(_path, "/ROMS/DREAMCAST")) && is_app_dir(DC_EMULATOR_DIR, ""))
+	{
+		emu_path = (char*)DC_EMULATOR_DIR;
 	}
 
 	if(emu_path)

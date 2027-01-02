@@ -624,17 +624,22 @@ int main(int argc, const char* argv[])
 			if(has(path, "MIDWAY/"))   sprintf(path, "%s/mame2003_midway%s", RETROARCH, sufix[i]); else
 
 			// RetroRSX
-			if(has(path, "N64/"))  sprintf(path, "%s/salsa64%s", RETROARCH, sufix[i]); else
-			if(has(path, "SALSA64/"))  sprintf(path, "%s/salsa64%s", RETROARCH, sufix[i]); else
-			if(has(path, "DREAMCAST/"))sprintf(path, "%s/notdc%s",   RETROARCH, sufix[i]); else
-			if(has(path, "GAMECUBE/")) sprintf(path, "%s/external_harissacube%s", RETROARCH, sufix[i]); else
-			if(has(path, "PSX/"))  sprintf(path, "%s/pcsx_rearmed%s", RETROARCH, sufix[i]); else
-			if(has(path, "PCSX/")) sprintf(path, "%s/pcsx_rearmed%s", RETROARCH, sufix[i]); else
+			if(has(path, "N64/"))		sprintf(path, "%s/salsa64%s", RETROARCH, sufix[i]); else
+			if(has(path, "NINTENDO64"))	sprintf(path, "%s/salsa64%s", RETROARCH, sufix[i]); else
+			if(has(path, "SALSA64/"))	sprintf(path, "%s/salsa64%s", RETROARCH, sufix[i]); else
+			if(has(path, "DREAMCAST/"))	sprintf(path, "%s/notdc%s",   RETROARCH, sufix[i]); else
+			if(has(path, "DC/"))		sprintf(path, "%s/notdc%s",   RETROARCH, sufix[i]); else
+			if(has(path, "NOTDC/"))		sprintf(path, "%s/notdc%s",   RETROARCH, sufix[i]); else
+			if(has(path, "GC/"))		sprintf(path, "%s/external_harissacube%s", RETROARCH, sufix[i]); else
+			if(has(path, "GAMECUBE/"))	sprintf(path, "%s/external_harissacube%s", RETROARCH, sufix[i]); else
+			if(strcasestr(path, "GCISO")) sprintf(path, "%s/external_harissacube%s", RETROARCH, sufix[i]); else
+			if(has(path, "PSX/"))		sprintf(path, "%s/pcsx_rearmed%s", RETROARCH, sufix[i]); else
+			if(has(path, "PCSX/"))		sprintf(path, "%s/pcsx_rearmed%s", RETROARCH, sufix[i]); else
 			if(strcasestr(path, "PSXISO")) sprintf(path, "%s/pcsx_rearmed%s", RETROARCH, sufix[i]); else
 			//
 
-			if(has(path, "QUAKE/"))  sprintf(path, "%s/tyrquake%s",   RETROARCH, sufix[i]);	else
-			if(has(path, "DOOM/"))   sprintf(path, "%s/prboom%s",	 RETROARCH, sufix[i]);		else
+			if(has(path, "QUAKE/"))  sprintf(path, "%s/tyrquake%s", RETROARCH, sufix[i]);	else
+			if(has(path, "DOOM/"))   sprintf(path, "%s/prboom%s",	RETROARCH, sufix[i]);		else
 
 			if(has(path, "PCE/"))
 			{
@@ -672,8 +677,8 @@ int main(int argc, const char* argv[])
 				if(not_exists(path)) sprintf(path, "%s/atari800%s", RETROARCH, sufix[i]);
 			}
 			else
-			if(has(path, "ATARI7800/"))sprintf(path, "%s/prosystem%s",		RETROARCH, sufix[i]);  else
-			if(has(path, "HATARI/"))	sprintf(path, "%s/hatari%s",		RETROARCH, sufix[i]);  else
+			if(has(path, "ATARI7800/"))sprintf(path, "%s/prosystem%s",	RETROARCH, sufix[i]);  else
+			if(has(path, "HATARI/"))	sprintf(path, "%s/hatari%s",	RETROARCH, sufix[i]);  else
 			if(has(path, "LYNX/"))	sprintf(path, "%s/mednafen_lynx%s",	RETROARCH, sufix[i]);  else
 			if(has(path, "JAGUAR"))	sprintf(path, "%s/virtualjaguar%s", RETROARCH, sufix[i]);  else
 			if(has(path, "STELLA2014"))

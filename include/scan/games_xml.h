@@ -355,18 +355,18 @@ static int add_info(char *table_xml, char *folder_name, u8 roms_index, char *fil
 //			if(roms_index == 83)            add_tag(tags, 0x95BC); else // POKEMINI
 //			if(roms_index == 84)            add_tag(tags, 0x95BC); else // SCUMMVM
 //			if(roms_index == 85)            add_tag(tags, 0x95BC); else // DREAMCAST
-			if(roms_index == 86)            add_tag(tags, 0x95BE); else // SEGACD
-			if(BETWEEN(87, roms_index, 90)) add_tag(tags, 0x9594); else // GEN
-			if(BETWEEN(91, roms_index, 92)) add_tag(tags, 0x959D); else // GG
-			if(roms_index == 93)            add_tag(tags, 0x95BF); else // MASTER
-			if(roms_index == 94)            add_tag(tags, 0x9594); else // PICO
-//			if(roms_index == 95)            add_tag(tags, 0x95BC); else // SG1000
-//			if(BETWEEN(96, roms_index, 97)) add_tag(tags, 0x95BC); else // Sinclair
-			if(BETWEEN(98, roms_index,103)) add_tag(tags, 0x9680); else // SNES
-//			if(roms_index == 104)           add_tag(tags, 0x95BC); else // THEODORE
-//			if(roms_index == 105)           add_tag(tags, 0x95BC); else // VECX
-			if(roms_index == 106)           add_tag(tags, 0x9682); else // WSWAM
-			if(roms_index == 107)           add_tag(tags, 0x9683); else // WSWAMC
+			if(BETWEEN(86, roms_index, 87)) add_tag(tags, 0x95BE); else // SEGACD
+			if(BETWEEN(88, roms_index, 91)) add_tag(tags, 0x9594); else // GEN
+			if(BETWEEN(92, roms_index, 93)) add_tag(tags, 0x959D); else // GG
+			if(roms_index == 94)            add_tag(tags, 0x95BF); else // MASTER
+			if(roms_index == 95)            add_tag(tags, 0x9594); else // PICO
+//			if(roms_index == 96)            add_tag(tags, 0x95BC); else // SG1000
+//			if(BETWEEN(97, roms_index, 98)) add_tag(tags, 0x95BC); else // Sinclair
+			if(BETWEEN(99, roms_index,104)) add_tag(tags, 0x9680); else // SNES
+//			if(roms_index == 105)           add_tag(tags, 0x95BC); else // THEODORE
+//			if(roms_index == 106)           add_tag(tags, 0x95BC); else // VECX
+			if(roms_index == 107)           add_tag(tags, 0x9682); else // WSWAM
+			if(roms_index == 108)           add_tag(tags, 0x9683); else // WSWAMC
 											add_tag(tags, 0x95BC);      // ROM
 		}
 		#endif
@@ -797,16 +797,16 @@ static bool scan_mygames_xml(u64 conn_s_p)
 
 	#ifdef MOUNT_ROMS
 
-	#define ROM_PATHS	108
+	#define ROM_PATHS	109
 	char cur_roms_path[16]; *cur_roms_path = 0;
-	const char *roms_path[ROM_PATHS] = { "2048", "CAP32", "MAME", "MAME2000", "MAME2003", "MIDWAY", "MAMEPLUS", "FBA", "FBA2012", "FBNEO", "CPS1", "CPS2", "ATARI", "ATARI2600", "STELLA", "ATARI800", "ATARI5200", "ATARI7800", "JAGUAR", "LYNX", "HANDY", "HATARI", "CANNONBALL", "NXENGINE", "COLECO", "COLECOVISION", "AMIGA", "CD32", "VICE", "X64", "X64SC", "X64DTV", "XSCPU64", "X128", "XCBM2", "XCMB25X0", "XPET", "XPLUS4", "XVIC", "DOSBOX", "GME", "GW", "DOOM", "QUAKE", "JAVAME", "JUMP", "O2EM", "INTV", "MSX", "FMSX", "MSX2", "BMSX", "NEOCD", "NEO", "NEOGEO", "PCE", "PCECD", "PCFX", "SGX", "NGP", "NGPC", "N64", "SALSA64", "NES", "FCEUMM", "NESTOPIA", "QNES", "GBC", "GB", "GAMBATTE", "TGBDUAL", "GBA", "VBA", "MGBA", "GAMECUBE", "VBOY", "PALM", "PSXISO", "PSX", "PCSX", "PS2ISO", "PS3ISO", "PSPISO", "POKEMINI", "SCUMMVM", "DREAMCAST", "SEGACD", "GENESIS", "GEN", "MEGAD", "MEGADRIVE", "GG", "GEARBOY", "MASTER", "PICO", "SG1000", "FUSE", "ZX81", "SNES", "MSNES", "SNES9X", "SNES9X2005", "SNES9X2010", "SNES9X_NEXT", "THEODORE", "VECX", "WSWAM", "WSWAMC" };
+	const char *roms_path[ROM_PATHS] = { "2048", "CAP32", "MAME", "MAME2000", "MAME2003", "MIDWAY", "MAMEPLUS", "FBA", "FBA2012", "FBNEO", "CPS1", "CPS2", "ATARI", "ATARI2600", "STELLA", "ATARI800", "ATARI5200", "ATARI7800", "JAGUAR", "LYNX", "HANDY", "HATARI", "CANNONBALL", "NXENGINE", "COLECO", "COLECOVISION", "AMIGA", "CD32", "VICE", "X64", "X64SC", "X64DTV", "XSCPU64", "X128", "XCBM2", "XCMB25X0", "XPET", "XPLUS4", "XVIC", "DOSBOX", "GME", "GW", "DOOM", "QUAKE", "JAVAME", "JUMP", "O2EM", "INTV", "MSX", "FMSX", "MSX2", "BMSX", "NEOCD", "NEO", "NEOGEO", "PCE", "PCECD", "PCFX", "SGX", "NGP", "NGPC", "N64", "SALSA64", "NES", "FCEUMM", "NESTOPIA", "QNES", "GBC", "GB", "GAMBATTE", "TGBDUAL", "GBA", "VBA", "MGBA", "GAMECUBE", "VBOY", "PALM", "PSXISO", "PSX", "PCSX", "PS2ISO", "PS3ISO", "PSPISO", "POKEMINI", "SCUMMVM", "DC", "DREAMCAST", "SEGACD", "GENESIS", "GEN", "MEGAD", "MEGADRIVE", "GG", "GEARBOY", "MASTER", "PICO", "SG1000", "FUSE", "ZX81", "SNES", "MSNES", "SNES9X", "SNES9X2005", "SNES9X2010", "SNES9X_NEXT", "THEODORE", "VECX", "WSWAM", "WSWAMC" };
 	u16 roms_count[ROM_PATHS]; u32 count_roms = 0; memset(roms_count, 0, sizeof(roms_count));
 
 	// remove paths not listed in roms_paths.txt
 	{
 		char *roms_paths = templn;
 		u16 len = read_file(WM_ROMS_PATHS, roms_paths, 1023, 0);
-		if((len > 0) && (len != 695))
+		if((len > 0) && (len != 698))
 		{	
 			roms_paths[len] = '\0'; to_upper(roms_paths);
 			for(u8 i = 0; i < ROM_PATHS; i++)
@@ -1000,6 +1000,8 @@ scan_roms:
 						sprintf(param, "%s/roms%s/%s", drives[f0], SUFIX(uprofile), roms_path[roms_index]);
 					if(!uprofile && IS(roms_path[roms_index], "SALSA64") && !isDir(param))
 						concat2(param, drives[f0], "/salsa64");
+					else if(!uprofile && IS(roms_path[roms_index], "DC") && !isDir(param))
+						concat2(param, drives[f0], "/data/NotDC"); // subdirs: discs, atomiswave, naomi
 				}
 				show_progress(param, OV_SCAN);
 			}
